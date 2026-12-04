@@ -3,6 +3,10 @@ import type { Copy, Locale } from "@/content";
 import { LOCALE_PREFIX, LOCALES } from "@/content";
 import { SITE } from "@/shared/config/site";
 import "@/styles/base.css";
+// Las dos fuentes del titular, que es lo mas grande de la primera pantalla.
+// `?url` da la misma ruta con hash que usa la hoja de estilos.
+import titleFont from "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url";
+import accentFont from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url";
 
 interface Props {
   copy: Copy;
@@ -87,12 +91,8 @@ const jsonLd = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
-    />
+    <link rel="preload" href={titleFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={accentFont} as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
   </head>

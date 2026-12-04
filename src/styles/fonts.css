@@ -1,0 +1,15 @@
+/**
+ * Fuentes servidas desde el propio sitio: sin pedido a terceros ni hoja de
+ * estilos ajena que bloquee el primer pintado.
+ *
+ * Solo el subconjunto latino y solo los pesos que el sitio usa. Sumar un peso
+ * aca es sumar un archivo a la descarga: primero fijarse si hace falta.
+ */
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+
+/* La de acento se usa una sola vez, en cursiva, en el titular. */
+@import "@fontsource/instrument-serif/latin-400-italic.css";
