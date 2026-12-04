@@ -20,13 +20,28 @@ npm run preview
 
 ```bash
 npm run typecheck  # astro check
-npm run lint       # eslint + el linter de capas propio
+npm run lint       # eslint, stylelint y las tres pruebas de rechazo
+npm run build
+npm run test:a11y  # axe en un navegador, sobre dist/ (pide el build antes)
 ```
 
-El `lint` no termina en eslint: corre despues `scripts/check-layers.mjs`, que le
-da al linter de capas **un import que tiene que rechazar** y falla si lo deja
-pasar. Una corrida limpia no prueba que la regla este encendida; prueba que no
-salto, que es lo mismo que se ve cuando esta apagada.
+Que mira cada control:
+
+| Control                    | Que rechaza                                        |
+| -------------------------- | -------------------------------------------------- |
+| eslint, regla de capas     | un import entre capas que no se pueden conocer     |
+| eslint, accesibilidad      | marcado inaccesible en un `.astro`                 |
+| stylelint                  | un color escrito fuera de `src/styles/tokens.css`  |
+| axe (`tests/a11y.spec.ts`) | una falla de WCAG 2.2 AA en la pagina ya compilada |
+
+Una corrida limpia no prueba que un control este encendido; prueba que no
+salto, que es lo mismo que se ve cuando esta apagado. Por eso cada uno tiene
+algo que **tiene que rechazar**: los tres `scripts/check-*.mjs` que corren al
+final del `lint`, y la ultima prueba de `tests/a11y.spec.ts`.
+
+`test:a11y` baja el navegador de Playwright la primera vez
+(`npx playwright install chromium`). Para usar el Chrome ya instalado:
+`PW_CHANNEL=chrome npm run test:a11y`.
 
 ## La regla de capas
 

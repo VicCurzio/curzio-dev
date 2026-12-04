@@ -4,10 +4,15 @@ import astro from "eslint-plugin-astro";
 import boundaries from "eslint-plugin-boundaries";
 
 export default [
-  { ignores: ["dist/**", ".astro/**", "node_modules/**"] },
+  {
+    ignores: ["dist/**", ".astro/**", "node_modules/**", "test-results/**", "playwright-report/**"],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,
+  // Accesibilidad sobre el marcado de los .astro: label sin control, alt que
+  // falta, roles invalidos. No mide contraste: eso lo hace axe en tests/.
+  ...astro.configs["jsx-a11y-recommended"],
 
   // La regla de capas. Sin esto, "tener esta arquitectura" es "tener carpetas
   // con estos nombres".

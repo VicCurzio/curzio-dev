@@ -39,3 +39,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # axe sobre el sitio compilado, en un navegador real: es lo unico que
+      # mide contraste y lo que la pagina termina siendo. Incluye una prueba
+      # que rompe la pagina a proposito y exige que axe lo vea.
+      - name: Navegador para las pruebas
+        run: npx playwright install --with-deps chromium
+
+      - name: Accesibilidad
+        run: npm run test:a11y
