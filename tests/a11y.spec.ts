@@ -51,3 +51,37 @@ test("axe rechaza una imagen sin texto alternativo", async ({ page }) => {
   const rules = (await scan(page)).map((violation) => violation.rule);
   expect(rules).toContain("image-alt");
 });
+
+/**
+ * El header queda fijo arriba. Al saltar a un ancla, el destino tiene que
+ * quedar debajo del header y no tapado por el: en un telefono el header
+ * ocupa mas de una fila y es mas alto que en el escritorio.
+ */
+const WIDTHS = [320, 390, 768, 1280];
+const ANCHORS = ["servicios", "proceso", "trabajo", "sobre"];
+
+for (const width of WIDTHS) {
+  test(`el header no tapa el destino de un ancla a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+
+    for (const anchor of ANCHORS) {
+      await page.evaluate((id) => {
+        window.location.hash = id;
+      }, anchor);
+
+      // Una sola lectura para las dos cajas: medidas en el mismo instante.
+      const gap = () =>
+        page.evaluate((id) => {
+          const header = document.querySelector("header")!.getBoundingClientRect();
+          const target = document.getElementById(id)!.getBoundingClientRect();
+          return Math.round(target.top - header.bottom);
+        }, anchor);
+
+      // Mayor o igual a cero: no lo tapa. Menor a 120: el salto ocurrio, y
+      // el destino no quedo lejos por no haberse movido la pagina.
+      await expect.poll(gap, { message: `#${anchor} a ${width}px` }).toBeGreaterThanOrEqual(0);
+      expect(await gap(), `#${anchor} a ${width}px`).toBeLessThan(120);
+    }
+  });
+}

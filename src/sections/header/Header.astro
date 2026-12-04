@@ -19,7 +19,7 @@ const links = [
 ];
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="page bar">
     <a class="brand" href={home}>
       <span class="brand-name">{SITE.name}</span>
@@ -59,6 +59,26 @@ const links = [
     </nav>
   </div>
 </header>
+
+<!--
+  El header queda fijo y su alto cambia: en un telefono ocupa dos o tres filas.
+  Se publica el alto real en `--header-height` para que `scroll-padding-top`
+  deje el destino de un ancla, y el foco del teclado, debajo y no tapado.
+  Va en linea, pegado al header, para correr antes del salto al ancla con que
+  puede abrir la pagina.
+-->
+<script is:inline>
+  (() => {
+    const header = document.querySelector("[data-site-header]");
+    if (!header) return;
+    const sync = () => {
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      document.documentElement.style.setProperty("--header-height", `${height}px`);
+    };
+    sync();
+    new ResizeObserver(sync).observe(header);
+  })();
+</script>
 
 <style>
   .site-header {

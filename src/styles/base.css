@@ -11,7 +11,8 @@ html {
   /* Un solo tema, oscuro: asi los controles nativos y el scroll no salen claros. */
   color-scheme: dark;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  /* El alto real lo publica el header; el valor de respaldo es su alto en escritorio. */
+  scroll-padding-top: calc(var(--header-height, 72px) + var(--space-4));
 }
 
 body {
