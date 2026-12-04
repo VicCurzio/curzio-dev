@@ -100,5 +100,3 @@ en cada push a `main` y en cada pull request.
 - La URL de LinkedIn en `src/shared/config/site.ts` es `null` a proposito:
   mientras no este, el enlace no se renderiza en vez de apuntar a una direccion
   inventada.
-- La imagen para compartir se genero sin las fuentes del sitio instaladas:
-  con Instrument Serif y las IBM Plex en la maquina, `npm run og` la rehace.
