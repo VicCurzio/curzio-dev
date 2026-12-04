@@ -1,0 +1,41 @@
+name: CI
+
+# La red que no se puede saltear: el pre-commit se evita con --no-verify,
+# esto no. Corre lo mismo que se corre a mano antes de entregar.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Una corrida nueva de la misma rama cancela la anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Incluye check-layers: le da al linter de capas un import prohibido
+      # y falla si no lo rechaza.
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build

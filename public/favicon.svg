@@ -1,0 +1,5 @@
+<!-- Colores: --bg y --accent de src/styles/tokens.css, pasados a hex porque un favicon no lee variables. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#110e0b" />
+  <path d="M9 10l7 13 7-13" fill="none" stroke="#69c27e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

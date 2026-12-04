@@ -57,11 +57,26 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
       data-text-sending={contact.sending}
       data-text-sent={contact.sent}
       data-text-failed={contact.failed}
+      data-text-required={contact.errorRequired}
+      data-text-email={contact.errorEmail}
+      data-text-mailto={contact.mailtoOpened}
       novalidate
     >
+      <p class="hint">{contact.allRequired}</p>
+
       <div class="field">
         <label class="label" for="contact-name">{contact.fieldName}</label>
-        <input class="input" id="contact-name" name="name" type="text" required autocomplete="name" />
+        <input
+          class="input"
+          id="contact-name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          aria-describedby="contact-name-error"
+          data-field
+        />
+        <p class="error" id="contact-name-error" hidden></p>
       </div>
 
       <div class="field">
@@ -73,7 +88,10 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
           type="email"
           required
           autocomplete="email"
+          aria-describedby="contact-email-error"
+          data-field
         />
+        <p class="error" id="contact-email-error" hidden></p>
       </div>
 
       <div class="field">
@@ -84,7 +102,10 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
           name="message"
           rows="5"
           required
-          placeholder={contact.placeholderMessage}></textarea>
+          placeholder={contact.placeholderMessage}
+          aria-describedby="contact-message-error"
+          data-field></textarea>
+        <p class="error" id="contact-message-error" hidden></p>
       </div>
 
       <Button type="submit" class="submit" data-submit>{contact.submit}</Button>
@@ -109,9 +130,45 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
       status.dataset.tone = tone;
     };
 
+    type Field = HTMLInputElement | HTMLTextAreaElement;
+    const fields = Array.from(form.querySelectorAll<Field>("[data-field]"));
+
+    // Marca el campo y escribe su error en el parrafo que `aria-describedby`
+    // ya le ata. Devuelve si el campo quedo valido.
+    const check = (field: Field): boolean => {
+      let message = "";
+      if (field.validity.valueMissing) message = form.dataset.textRequired ?? "";
+      else if (!field.validity.valid) message = form.dataset.textEmail ?? "";
+
+      const error = document.getElementById(`${field.id}-error`);
+      if (error) {
+        error.textContent = message;
+        error.hidden = !message;
+      }
+      if (message) field.setAttribute("aria-invalid", "true");
+      else field.removeAttribute("aria-invalid");
+      return !message;
+    };
+
+    // El error se va apenas se corrige, no recien en el proximo envio.
+    for (const field of fields) {
+      field.addEventListener("input", () => {
+        if (field.getAttribute("aria-invalid") === "true") check(field);
+      });
+    }
+
+    let sending = false;
+
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
+      if (sending) return;
+
+      const invalid = fields.filter((field) => !check(field));
+      if (invalid.length > 0) {
+        say("", "");
+        invalid[0]?.focus();
+        return;
+      }
 
       const data = new FormData(form);
       const name = String(data.get("name") ?? "");
@@ -119,14 +176,20 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
       const from = String(data.get("email") ?? "");
 
       // Sin endpoint: se arma el correo y lo manda el cliente de la persona.
+      // El mensaje queda a la vista porque sin cliente de correo instalado
+      // el `mailto:` no hace nada y nadie se entera.
       if (!endpoint) {
         const subject = encodeURIComponent(`Proyecto — ${name}`);
         const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
         window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+        say(`${form.dataset.textMailto ?? ""} ${email}`, "");
         return;
       }
 
-      button?.setAttribute("disabled", "");
+      // `aria-disabled` y no `disabled`: el boton conserva el foco.
+      sending = true;
+      button?.setAttribute("aria-disabled", "true");
+      button?.setAttribute("aria-busy", "true");
       if (button) button.textContent = form.dataset.textSending ?? "";
       say("", "");
 
@@ -142,7 +205,9 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
       } catch {
         say(`${form.dataset.textFailed ?? ""} ${email}`, "error");
       } finally {
-        button?.removeAttribute("disabled");
+        sending = false;
+        button?.removeAttribute("aria-disabled");
+        button?.removeAttribute("aria-busy");
         if (button) button.textContent = form.dataset.textIdle ?? "";
       }
     });
@@ -234,7 +299,7 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
     width: 100%;
     min-height: 44px;
     padding: var(--space-3);
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-control);
     border-radius: var(--radius-md);
     background: var(--bg);
     color: var(--text);
@@ -246,9 +311,13 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
     border-color: var(--text-dim);
   }
 
+  /* El anillo de foco lo pone el `:focus-visible` global: aca no se pisa. */
   .input:focus {
-    outline: none;
     border-color: var(--accent);
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: var(--danger);
   }
 
   .textarea {
@@ -256,8 +325,27 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
     line-height: 1.6;
   }
 
+  .hint {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .error {
+    color: var(--danger);
+    font-size: var(--text-xs);
+  }
+
+  /*
+   * Vacio se saca del flujo pero no del arbol de accesibilidad: con
+   * `display: none` la region viva no existe cuando llega el texto y el
+   * lector de pantalla no lo anuncia.
+   */
   .status:empty {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .status {
@@ -270,6 +358,6 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
   }
 
   .status[data-tone="error"] {
-    color: var(--state-building);
+    color: var(--danger);
   }
 </style>

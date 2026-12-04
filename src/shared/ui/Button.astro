@@ -91,4 +91,17 @@ const extra = href ? { href, ...(download ? { download: "" } : {}) } : { type };
     color: var(--text);
     background: var(--surface-raised);
   }
+
+  /*
+   * Ocupado: `aria-disabled` en vez de `disabled`, para que el boton no
+   * pierda el foco ni el contraste del texto mientras espera. Va al final
+   * para ganarle por orden al hover de cada variante.
+   */
+  .btn[aria-disabled="true"],
+  .btn[aria-disabled="true"]:hover,
+  .btn[aria-disabled="true"]:active {
+    cursor: progress;
+    filter: none;
+    transform: none;
+  }
 </style>

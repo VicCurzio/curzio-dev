@@ -170,6 +170,11 @@ export const es: Copy = {
     sent: "Listo. Te respondo en el día.",
     failed: "No se pudo enviar. Escribime directo por email:",
     orWrite: "O escribime directo:",
+    allRequired: "Los tres campos son obligatorios.",
+    errorRequired: "Completá este campo.",
+    errorEmail: "Revisá el email: le falta algo.",
+    mailtoOpened:
+      "Se abrió tu programa de correo con el mensaje listo. Si no pasó nada, escribime a",
   },
   footer: {
     note: "Argentina · Trabajo remoto",

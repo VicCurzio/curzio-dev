@@ -11,6 +11,8 @@
   --surface-raised: oklch(0.22 0.008 70);
   --border: oklch(0.3 0.008 70);
   --border-soft: oklch(0.28 0.008 70);
+  /* Borde de un control editable: 3:1 contra --bg y --surface (WCAG 1.4.11) */
+  --border-control: oklch(0.52 0.008 70);
 
   --text: oklch(0.95 0.008 80);
   --text-muted: oklch(0.74 0.008 80);
@@ -25,6 +27,7 @@
   --state-live: oklch(0.74 0.13 150); /* en produccion */
   --state-shipped: oklch(0.74 0.13 250); /* entregado */
   --state-building: oklch(0.74 0.13 60); /* en desarrollo */
+  --danger: oklch(0.74 0.13 25); /* error de un campo o de un envio */
 
   /* Tipografia -- una familia de texto, una de datos tecnicos, una de acento */
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;

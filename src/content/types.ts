@@ -112,6 +112,10 @@ export interface Copy {
     sent: string;
     failed: string;
     orWrite: string;
+    allRequired: string;
+    errorRequired: string;
+    errorEmail: string;
+    mailtoOpened: string;
   };
   footer: {
     note: string;

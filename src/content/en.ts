@@ -65,7 +65,8 @@ export const en: Copy = {
         name: "2winGs",
         year: "2026",
         status: "building",
-        blurb: "B2B professional network for creative talent, with reputation, levels and curated opportunities.",
+        blurb:
+          "B2B professional network for creative talent, with reputation, levels and curated opportunities.",
         detail:
           "NestJS backend with PostgreSQL and Redis, static front, private files behind short-lived signed links. As developer and tech lead.",
         stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "Cloudflare"],
@@ -163,12 +164,17 @@ export const en: Copy = {
     fieldName: "Name",
     fieldEmail: "Email",
     fieldMessage: "What you need",
-    placeholderMessage: "Tell me about the process you want to fix, or the system you have in mind.",
+    placeholderMessage:
+      "Tell me about the process you want to fix, or the system you have in mind.",
     submit: "Send message",
     sending: "Sending…",
     sent: "Done. I'll get back to you today.",
     failed: "Could not send. Write to me directly:",
     orWrite: "Or write to me directly:",
+    allRequired: "All three fields are required.",
+    errorRequired: "Fill in this field.",
+    errorEmail: "Check the email: something is missing.",
+    mailtoOpened: "Your mail app opened with the message ready. If nothing happened, write to",
   },
   footer: {
     note: "Argentina · Working remotely",

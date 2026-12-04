@@ -54,8 +54,11 @@ en un idioma no compila**.
 
 ## Pendiente
 
-- Publicar: falta elegir donde y agregar el workflow (`.github/` esta vacio).
+- Publicar: falta elegir donde y agregar el workflow de despliegue. El de
+  verificacion ya esta: `.github/workflows/ci.yml` corre lint, typecheck y
+  build en cada push a `main` y en cada pull request.
 - La URL de LinkedIn en `src/shared/config/site.ts` es `null` a proposito:
   mientras no este, el enlace no se renderiza en vez de apuntar a una direccion
   inventada.
-- La imagen para compartir (`npm run og`) y el favicon.
+- La imagen para compartir se genero sin las fuentes del sitio instaladas:
+  con Instrument Serif y las IBM Plex en la maquina, `npm run og` la rehace.
