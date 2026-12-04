@@ -16,4 +16,6 @@ internos quedan en los commits. Una version se cierra con
 
 - El formulario avisa que campo falta y que paso con el envio, tambien a
   quien navega con teclado o con lector de pantalla.
-- En el telefono, el menu fijo ya no tapa la seccion a la que se salta.
+- En el telefono, el menu ya no queda fijo arriba: deja la pantalla entera
+  para el contenido. En pantallas mas anchas sigue fijo y no tapa la seccion a
+  la que se salta.

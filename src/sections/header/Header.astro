@@ -61,7 +61,7 @@ const links = [
 </header>
 
 <!--
-  El header queda fijo y su alto cambia: en un telefono ocupa dos o tres filas.
+  El header queda fijo salvo en telefono, y su alto cambia segun el ancho.
   Se publica el alto real en `--header-height` para que `scroll-padding-top`
   deje el destino de un ancla, y el foco del teclado, debajo y no tapado.
   Va en linea, pegado al header, para correr antes del salto al ancla con que
@@ -72,7 +72,9 @@ const links = [
     const header = document.querySelector("[data-site-header]");
     if (!header) return;
     const sync = () => {
-      const height = Math.ceil(header.getBoundingClientRect().height);
+      // En telefono el header no es fijo: no tapa nada y no reserva lugar.
+      const fixed = getComputedStyle(header).position === "sticky";
+      const height = fixed ? Math.ceil(header.getBoundingClientRect().height) : 0;
       document.documentElement.style.setProperty("--header-height", `${height}px`);
     };
     sync();
@@ -202,6 +204,11 @@ const links = [
   }
 
   @media (max-width: 640px) {
+    /* Aca ocupa dos o tres filas: fijo se llevaria un cuarto de la pantalla. */
+    .site-header {
+      position: static;
+    }
+
     .links {
       order: 3;
       width: 100%;

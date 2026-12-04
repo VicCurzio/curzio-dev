@@ -64,6 +64,8 @@ for (const width of WIDTHS) {
   test(`el header no tapa el destino de un ancla a ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/");
+    // Con la fuente cargada el header puede pasar a ocupar una fila mas.
+    await page.evaluate(() => document.fonts.ready);
 
     for (const anchor of ANCHORS) {
       await page.evaluate((id) => {
@@ -73,9 +75,11 @@ for (const width of WIDTHS) {
       // Una sola lectura para las dos cajas: medidas en el mismo instante.
       const gap = () =>
         page.evaluate((id) => {
-          const header = document.querySelector("header")!.getBoundingClientRect();
+          const header = document.querySelector("[data-site-header]")!.getBoundingClientRect();
           const target = document.getElementById(id)!.getBoundingClientRect();
-          return Math.round(target.top - header.bottom);
+          // Si el header no es fijo ya se fue de la pantalla y no tapa nada:
+          // el borde que cuenta es el de arriba de la ventana.
+          return Math.round(target.top - Math.max(0, header.bottom));
         }, anchor);
 
       // Mayor o igual a cero: no lo tapa. Menor a 120: el salto ocurrio, y
@@ -83,5 +87,22 @@ for (const width of WIDTHS) {
       await expect.poll(gap, { message: `#${anchor} a ${width}px` }).toBeGreaterThanOrEqual(0);
       expect(await gap(), `#${anchor} a ${width}px`).toBeLessThan(120);
     }
+  });
+}
+
+/**
+ * En un telefono el header ocupa dos o tres filas: fijo, se lleva casi un
+ * cuarto de la pantalla. Ahi acompana el scroll como cualquier bloque.
+ */
+const HEADER_POSITION = [
+  { width: 390, position: "static" },
+  { width: 1280, position: "sticky" },
+];
+
+for (const { width, position } of HEADER_POSITION) {
+  test(`el header es ${position} a ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await expect(page.locator("[data-site-header]")).toHaveCSS("position", position);
   });
 }
