@@ -76,9 +76,34 @@ const links = [
       const fixed = getComputedStyle(header).position === "sticky";
       const height = fixed ? Math.ceil(header.getBoundingClientRect().height) : 0;
       document.documentElement.style.setProperty("--header-height", `${height}px`);
+      realign();
     };
+
+    // Si la pagina abrio en un ancla, el navegador salto con el alto que el
+    // header tenia en ese momento. Cuando carga la fuente el header puede
+    // ganar una fila, y el navegador no vuelve a acomodar: se acomoda aca.
+    // Solo mientras la persona no haya movido la pagina por su cuenta.
+    let moved = false;
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+      window.addEventListener(type, () => (moved = true), { once: true, passive: true });
+    }
+    const realign = () => {
+      if (moved || window.location.hash.length < 2) return;
+      let id = window.location.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // Un ancla mal escrita se busca tal cual.
+      }
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+
     sync();
     new ResizeObserver(sync).observe(header);
+    // La fuente tambien cambia el alto del texto que esta arriba del destino,
+    // y eso lo corre aunque el header ya no cambie. Se mira el alto de la
+    // pagina entera para acomodar tambien en ese caso.
+    new ResizeObserver(realign).observe(document.body);
   })();
 </script>
 
@@ -88,7 +113,7 @@ const links = [
     top: 0;
     z-index: 50;
     backdrop-filter: blur(14px);
-    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--border-soft);
   }
 
@@ -98,7 +123,7 @@ const links = [
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    min-height: 68px;
+    min-height: var(--header-bar-height);
     padding-block: var(--space-3);
   }
 
@@ -111,8 +136,8 @@ const links = [
 
   .brand-name {
     font-size: var(--text-sm);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-sm);
   }
 
   .brand-role {
@@ -167,7 +192,7 @@ const links = [
     color: var(--text-dim);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tracking-wide);
     transition:
       color var(--dur-fast) var(--ease-out),
       background var(--dur-fast) var(--ease-out);
@@ -183,7 +208,7 @@ const links = [
   }
 
   .cta {
-    min-height: 40px;
+    min-height: var(--control-height-sm);
     display: inline-flex;
     align-items: center;
     padding: var(--space-2) var(--space-4);
@@ -191,7 +216,7 @@ const links = [
     background: var(--accent);
     color: var(--accent-ink);
     font-size: var(--text-sm);
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     transition:
       transform var(--dur-fast) var(--ease-out),
       filter var(--dur-fast) var(--ease-out);

@@ -106,3 +106,29 @@ for (const { width, position } of HEADER_POSITION) {
     await expect(page.locator("[data-site-header]")).toHaveCSS("position", position);
   });
 }
+
+/**
+ * Abrir una URL que ya trae un ancla: el navegador salta antes de que cargue
+ * la fuente, y a 768px el header gana una fila cuando carga. Si nadie vuelve
+ * a acomodar, el destino queda debajo del header. Se demora la fuente a
+ * proposito para que la carrera pase siempre y no solo a veces.
+ */
+test("abrir con un ancla no deja el destino tapado si la fuente llega tarde", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 800 });
+  await page.route("**/*.woff2", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await route.continue();
+  });
+  await page.goto("/#servicios");
+  await page.evaluate(() => document.fonts.ready);
+
+  const gap = () =>
+    page.evaluate(() => {
+      const header = document.querySelector("[data-site-header]")!.getBoundingClientRect();
+      const target = document.getElementById("servicios")!.getBoundingClientRect();
+      return Math.round(target.top - Math.max(0, header.bottom));
+    });
+
+  await expect.poll(gap).toBeGreaterThanOrEqual(0);
+  expect(await gap()).toBeLessThan(120);
+});

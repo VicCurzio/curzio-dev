@@ -27,6 +27,21 @@
   --state-building: oklch(0.74 0.13 60); /* en desarrollo */
   --danger: oklch(0.74 0.13 25); /* error de un campo o de un envio */
 
+  /**
+   * Derivados: un color de arriba rebajado sobre el fondo. Nacen aca y no en
+   * el componente para que el porcentaje no se elija dos veces distinto.
+   */
+  --state-live-edge: color-mix(in oklab, var(--state-live) 35%, transparent);
+  --state-live-wash: color-mix(in oklab, var(--state-live) 12%, transparent);
+  --state-shipped-edge: color-mix(in oklab, var(--state-shipped) 35%, transparent);
+  --state-shipped-wash: color-mix(in oklab, var(--state-shipped) 12%, transparent);
+  --state-building-edge: color-mix(in oklab, var(--state-building) 35%, transparent);
+  --state-building-wash: color-mix(in oklab, var(--state-building) 12%, transparent);
+  --accent-edge: color-mix(in oklab, var(--accent) 30%, transparent);
+  /* Linea de la grilla del hero y fondo translucido de la barra fija */
+  --grid-line: color-mix(in oklab, var(--border) 50%, transparent);
+  --header-bg: color-mix(in oklab, var(--bg) 82%, transparent);
+
   /* Tipografia -- una familia de texto, una de datos tecnicos, una de acento */
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
@@ -41,6 +56,28 @@
   --text-xl: 2rem; /* 32 */
   --text-2xl: 3rem; /* 48 */
   --text-3xl: clamp(2.875rem, 7vw, 4.5rem); /* 46 -> 72 */
+
+  /* Pesos -- tres, y ninguno mas. Bold es jerarquia: si todo es bold, nada lo es */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /**
+   * Tracking. Cuanto mas grande el texto, mas se cierra: de `sm` a `xl` el
+   * valor es cada vez mas negativo. `wide` es la excepcion, para la mono en
+   * mayusculas, que necesita aire.
+   */
+  --tracking-sm: -0.01em; /* marca y acento serif */
+  --tracking-md: -0.025em; /* nombre de un caso de trabajo */
+  --tracking-lg: -0.03em; /* titulo de seccion */
+  --tracking-xl: -0.035em; /* titulo del hero */
+  --tracking-wide: 0.04em; /* etiquetas en mono */
+
+  /* Leading -- cuanto mas grande el texto, mas junta la linea */
+  --leading-hero: 0.98;
+  --leading-title: 1.1;
+  --leading-body: 1.6;
+  --leading-prose: 1.62; /* texto largo: parrafos del hero */
 
   /* Espaciado -- multiplos de 4, sin valores magicos */
   --space-1: 4px;
@@ -64,8 +101,24 @@
   --page-gutter: clamp(20px, 4vw, 32px);
   --section-gap: clamp(64px, 9vw, 96px);
 
+  /**
+   * Alto de los controles. 44px es el minimo tactil; `sm` es para un control
+   * que vive dentro de la barra, donde 44 la estira de mas.
+   */
+  --control-height: 44px;
+  --control-height-sm: 40px;
+
+  /**
+   * Alto de la barra fija. `--header-height` lo publica el propio Header con
+   * el alto medido; `--header-height-base` es el respaldo hasta que lo mida,
+   * y sale del minimo de la barra para que los dos no puedan separarse.
+   */
+  --header-bar-height: 68px;
+  --header-height-base: calc(var(--header-bar-height) + var(--space-1));
+
   /* Motion -- ease-out siempre, nunca ease-in en UI */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 140ms;
   --dur-base: 220ms;
+  --dur-slow: 600ms; /* entrada de un bloque al cargar, no feedback */
 }

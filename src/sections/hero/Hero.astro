@@ -53,12 +53,8 @@ const hero = copy.hero;
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(color-mix(in oklab, var(--border) 50%, transparent) 1px, transparent 1px),
-      linear-gradient(
-        90deg,
-        color-mix(in oklab, var(--border) 50%, transparent) 1px,
-        transparent 1px
-      );
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 64px 64px;
     /* stylelint-disable-next-line color-named -- en una mascara "black" es opacidad, no un color */
     mask-image: radial-gradient(ellipse 70% 60% at 30% 20%, black, transparent 75%);
@@ -77,7 +73,7 @@ const hero = copy.hero;
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-3);
-    border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+    border: 1px solid var(--accent-edge);
     border-radius: var(--radius-full);
     background: var(--accent-wash);
     color: var(--accent);
@@ -95,16 +91,16 @@ const hero = copy.hero;
   .title {
     max-width: 20ch;
     font-size: var(--text-3xl);
-    font-weight: 600;
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-hero);
+    letter-spacing: var(--tracking-xl);
   }
 
   .accent {
     font-family: var(--font-display);
     font-style: italic;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: var(--weight-regular);
+    letter-spacing: var(--tracking-sm);
     color: var(--accent);
   }
 
@@ -112,7 +108,7 @@ const hero = copy.hero;
     max-width: 52ch;
     color: var(--text-muted);
     font-size: var(--text-md);
-    line-height: 1.62;
+    line-height: var(--leading-prose);
   }
 
   .actions {

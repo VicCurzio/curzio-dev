@@ -26,25 +26,25 @@ const { tone = "neutral", class: className } = Astro.props;
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    line-height: 1.6;
+    line-height: var(--leading-body);
     white-space: nowrap;
   }
 
   .tone-live {
-    border-color: color-mix(in oklab, var(--state-live) 35%, transparent);
-    background: color-mix(in oklab, var(--state-live) 12%, transparent);
+    border-color: var(--state-live-edge);
+    background: var(--state-live-wash);
     color: var(--state-live);
   }
 
   .tone-shipped {
-    border-color: color-mix(in oklab, var(--state-shipped) 35%, transparent);
-    background: color-mix(in oklab, var(--state-shipped) 12%, transparent);
+    border-color: var(--state-shipped-edge);
+    background: var(--state-shipped-wash);
     color: var(--state-shipped);
   }
 
   .tone-building {
-    border-color: color-mix(in oklab, var(--state-building) 35%, transparent);
-    background: color-mix(in oklab, var(--state-building) 12%, transparent);
+    border-color: var(--state-building-edge);
+    background: var(--state-building-wash);
     color: var(--state-building);
   }
 </style>
