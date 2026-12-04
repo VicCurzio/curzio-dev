@@ -176,6 +176,11 @@ export const es: Copy = {
     mailtoOpened:
       "Se abrió tu programa de correo con el mensaje listo. Si no pasó nada, escribime a",
   },
+  notFound: {
+    title: "Esta página no existe.",
+    text: "Puede que el enlace esté mal escrito o que la página se haya movido.",
+    back: "Volver al inicio",
+  },
   footer: {
     note: "Argentina · Trabajo remoto",
     rights: "Todos los derechos reservados.",

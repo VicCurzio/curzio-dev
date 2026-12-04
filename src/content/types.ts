@@ -117,6 +117,11 @@ export interface Copy {
     errorEmail: string;
     mailtoOpened: string;
   };
+  notFound: {
+    title: string;
+    text: string;
+    back: string;
+  };
   footer: {
     note: string;
     rights: string;

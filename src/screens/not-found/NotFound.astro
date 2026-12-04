@@ -1,0 +1,73 @@
+---
+/**
+ * Pantalla de "no encontrado". No lleva el header de la portada: sus enlaces
+ * son anclas de la portada y aca no llevarian a ningun lado.
+ */
+import type { Locale } from "@/content";
+import { COPY, LOCALE_PREFIX, LOCALES } from "@/content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Button from "@/shared/ui/Button.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const copy = COPY[locale];
+const others = LOCALES.filter((code) => code !== locale);
+---
+
+<BaseLayout copy={copy} title={copy.notFound.title} noindex>
+  <main id="main" class="page wrap">
+    <p class="mono code">404</p>
+    <h1 class="title">{copy.notFound.title}</h1>
+    <p class="text">{copy.notFound.text}</p>
+
+    <div class="actions">
+      <Button href={LOCALE_PREFIX[locale]}>{copy.notFound.back}</Button>
+      {
+        others.map((code) => (
+          <Button variant="secondary" href={LOCALE_PREFIX[code]} lang={COPY[code].htmlLang}>
+            {COPY[code].notFound.back}
+          </Button>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-4);
+    min-height: 100dvh;
+    padding-block: var(--section-gap);
+  }
+
+  .code {
+    color: var(--accent);
+  }
+
+  .title {
+    max-width: 18ch;
+    font-size: var(--text-xl);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .text {
+    max-width: 52ch;
+    color: var(--text-muted);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+  }
+</style>

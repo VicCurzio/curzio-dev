@@ -1,0 +1,11 @@
+# Cabeceras de Cloudflare Pages. Otro hosting ignora este archivo.
+
+# Los archivos de /_astro/ llevan un hash en el nombre: si cambia el
+# contenido, cambia la URL. Por eso pueden cachearse 365 dias.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin

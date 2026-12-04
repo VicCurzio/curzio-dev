@@ -176,6 +176,11 @@ export const en: Copy = {
     errorEmail: "Check the email: something is missing.",
     mailtoOpened: "Your mail app opened with the message ready. If nothing happened, write to",
   },
+  notFound: {
+    title: "This page doesn't exist.",
+    text: "The link may be mistyped, or the page may have moved.",
+    back: "Back to the home page",
+  },
   footer: {
     note: "Argentina · Working remotely",
     rights: "All rights reserved.",

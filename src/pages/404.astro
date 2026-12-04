@@ -1,0 +1,13 @@
+---
+/**
+ * Pagina de "no encontrado". Sale como `/404.html`, y eso es lo que le dice
+ * al hosting que una URL que no existe se contesta con 404 y no con la
+ * portada: sin este archivo, Cloudflare Pages trata el sitio como una SPA.
+ *
+ * Una sola para los dos idiomas: el hosting sirve la misma para cualquier
+ * ruta, asi que la pantalla ofrece la salida en espanol y en ingles.
+ */
+import NotFound from "@/screens/not-found/NotFound.astro";
+---
+
+<NotFound locale="es" />
