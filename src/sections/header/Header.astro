@@ -26,7 +26,7 @@ const links = [
       <span class="mono brand-role">full stack</span>
     </a>
 
-    <nav class="nav" aria-label={copy.nav.work}>
+    <nav class="nav" aria-label={copy.nav.label}>
       <ul class="links">
         {
           links.map((link) => (
@@ -46,6 +46,7 @@ const links = [
               class:list={["lang", { current: code === active }]}
               href={LOCALE_PREFIX[code]}
               hreflang={code}
+              lang={code}
               aria-current={code === active ? "true" : undefined}
             >
               {code.toUpperCase()}

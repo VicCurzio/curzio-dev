@@ -54,7 +54,11 @@ const hero = copy.hero;
     pointer-events: none;
     background-image:
       linear-gradient(color-mix(in oklab, var(--border) 50%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--border) 50%, transparent) 1px, transparent 1px);
+      linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--border) 50%, transparent) 1px,
+        transparent 1px
+      );
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse 70% 60% at 30% 20%, black, transparent 75%);
   }
@@ -83,7 +87,8 @@ const hero = copy.hero;
     height: 6px;
     border-radius: 50%;
     background: var(--accent);
-    animation: pulse 2.4s ease-in-out infinite;
+    /* Tres parpadeos y queda quieto: nada se mueve sin fin en la pagina. */
+    animation: pulse 2.4s linear 3;
   }
 
   .title {

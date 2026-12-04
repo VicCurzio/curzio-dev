@@ -7,6 +7,8 @@
 }
 
 html {
+  /* Un solo tema, oscuro: asi los controles nativos y el scroll no salen claros. */
+  color-scheme: dark;
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
 }
@@ -147,5 +149,9 @@ svg {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;
+  }
+  /* Acortar la transicion no alcanza: el salto del hover se saca. */
+  *:hover {
+    transform: none !important;
   }
 }

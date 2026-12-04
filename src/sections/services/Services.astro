@@ -61,14 +61,12 @@ const services = copy.services;
     border: 1px solid var(--border-soft);
     border-radius: var(--radius-lg);
     background: var(--surface);
-    transition:
-      border-color var(--dur-base) var(--ease-out),
-      transform var(--dur-base) var(--ease-out);
+    transition: border-color var(--dur-base) var(--ease-out);
   }
 
+  /* Sin elevacion: la tarjeta no es clickeable y no tiene que parecerlo. */
   .card:hover {
     border-color: var(--border);
-    transform: translateY(-2px);
   }
 
   .num {

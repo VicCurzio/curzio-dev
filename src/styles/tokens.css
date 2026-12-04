@@ -1,8 +1,6 @@
 /**
  * Tokens del sistema de diseno. El nombre dice PARA QUE sirve, no que es:
  * el dia que el acento deje de ser verde, `--accent` sigue sin mentir.
- *
- * Documentado en el vault: IT/Projects/Curzio-Dev/03 Design System.md
  */
 :root {
   /* Color -- 60% fondo / 30% superficies y texto / 10% acento */

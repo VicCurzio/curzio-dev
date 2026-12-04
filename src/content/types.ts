@@ -3,7 +3,7 @@
  *
  * Es lo que hace que agregar un idioma no pueda quedar a medias: si `en.ts`
  * no tiene una clave que `es.ts` tiene, no compila. Los textos viven fuera
- * del codigo desde el primer commit (Templates/Project-Kickoff, seccion 2).
+ * del codigo desde el primer commit.
  */
 
 /** Estado de un caso. Semantico y fijo: define el color del chip. */
@@ -56,6 +56,7 @@ export interface Copy {
     ogAlt: string;
   };
   nav: {
+    label: string;
     work: string;
     services: string;
     process: string;
@@ -72,7 +73,6 @@ export interface Copy {
     ctaWork: string;
     ctaTalk: string;
     ctaCv: string;
-    terminalTitle: string;
   };
   work: {
     title: string;
@@ -111,7 +111,6 @@ export interface Copy {
     sending: string;
     sent: string;
     failed: string;
-    orWrite: string;
     allRequired: string;
     errorRequired: string;
     errorEmail: string;

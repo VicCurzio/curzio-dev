@@ -10,7 +10,7 @@ export default [
   ...astro.configs.recommended,
 
   // La regla de capas. Sin esto, "tener esta arquitectura" es "tener carpetas
-  // con estos nombres". Ver Templates/Frontend-Structure del vault.
+  // con estos nombres".
   {
     plugins: { boundaries },
     settings: {

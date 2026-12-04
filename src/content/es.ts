@@ -10,6 +10,7 @@ export const es: Copy = {
     ogAlt: "Victor R. Curzio, desarrollador full stack",
   },
   nav: {
+    label: "Principal",
     work: "Trabajo",
     services: "Servicios",
     process: "Proceso",
@@ -26,7 +27,6 @@ export const es: Copy = {
     ctaWork: "Ver el trabajo",
     ctaTalk: "Hablemos",
     ctaCv: "Descargar CV",
-    terminalTitle: "~/curzio",
   },
   work: {
     title: "Hecho y funcionando",
@@ -169,7 +169,6 @@ export const es: Copy = {
     sending: "Enviando…",
     sent: "Listo. Te respondo en el día.",
     failed: "No se pudo enviar. Escribime directo por email:",
-    orWrite: "O escribime directo:",
     allRequired: "Los tres campos son obligatorios.",
     errorRequired: "Completá este campo.",
     errorEmail: "Revisá el email: le falta algo.",

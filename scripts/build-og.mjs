@@ -8,9 +8,8 @@
  * La imagen es una sola para los dos idiomas, asi que solo lleva textos que
  * no se traducen: el nombre, el rol y el dominio.
  *
- * `sharp` no esta en `package.json`: llega instalado con Astro. Las fuentes
- * las pone la maquina que corre el script; donde no esten las del sitio, cae
- * a Georgia, Segoe UI y Consolas. Por eso el PNG se versiona y no se genera
+ * Las fuentes las pone la maquina que corre el script; donde no esten las
+ * del sitio, cae a Georgia, Segoe UI y Consolas. Por eso el PNG se versiona y no se genera
  * en el build.
  */
 import { readFileSync } from "node:fs";

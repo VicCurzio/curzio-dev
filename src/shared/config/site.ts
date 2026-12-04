@@ -20,7 +20,7 @@ export const SITE = {
   linkedin: null as string | null,
   cvPath: "/CV_Victor_Curzio.pdf",
   ogImage: "/og.png",
-  themeColor: "#211e19",
+  themeColor: "#110e0b",
   locationRegion: "AR",
 } as const;
 

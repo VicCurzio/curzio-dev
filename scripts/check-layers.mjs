@@ -5,9 +5,6 @@
  * salto, que es exactamente lo que se ve cuando esta apagado. El modo tipico
  * de apagarse es que el resolver deje de entender un import y el plugin
  * saltee todos los archivos en silencio.
- *
- * Criterio general: Templates/Project-Kickoff, seccion 2 ("controles que se
- * verifican a si mismos").
  */
 import { writeFileSync, rmSync } from "node:fs";
 import { execSync } from "node:child_process";
@@ -31,7 +28,7 @@ if (!rejected) {
   console.error(
     "La regla de capas no esta deteniendo un import prohibido.\n" +
       "Revisa el resolver de eslint.config.mjs: si no puede resolver los imports,\n" +
-      "el plugin los saltea sin avisar y la verificacion queda en cero."
+      "el plugin los saltea sin avisar y la verificacion queda en cero.",
   );
   process.exit(1);
 }
