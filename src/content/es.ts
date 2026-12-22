@@ -65,7 +65,8 @@ export const es: Copy = {
         name: "Desarrollos Del Sud",
         year: "Ene — Ago 2026",
         status: "shipped",
-        blurb: "Venta de lotes en cuotas: CRM, gestión de cobranza y web institucional.",
+        blurb:
+          "Venta de lotes en cuotas para Grupo DELSUD: CRM, gestión de cobranza y web institucional.",
         detail:
           "Cinco repositorios. Entré en las primeras semanas, lo llevé a producción y se entregó en agosto de 2026. Hoy lo operan 15 personas sobre más de 200 contratos.",
         stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
@@ -82,10 +83,10 @@ export const es: Copy = {
         year: "2026",
         status: "building",
         blurb:
-          "SaaS de venta de videos deportivos: cámaras en los complejos, el jugador compra su video o su highlight.",
+          "Plataforma para complejos deportivos: cámaras en las canchas graban los partidos y los jugadores acceden a sus videos y mejores jugadas por suscripción.",
         detail:
-          "Captura, procesamiento y entrega de video, checkout con Mercado Pago y almacenamiento de objetos.",
-        stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
+          "Proyecto retomado y en construcción: hoy están la página de presentación y el modelo de datos. Siguen el catálogo de partidos, el reproductor, los cobros y el panel del complejo.",
+        stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
         shot: {
           src: "/projects/dial-sport.webp",
           alt: "Portada de Dial Sport, con el buscador de partidos",
@@ -96,6 +97,18 @@ export const es: Copy = {
     ],
     moreTitle: "Más trabajos",
     more: [
+      {
+        name: "SGD — Grupo DELSUD",
+        role: "En equipo · En desarrollo",
+        blurb:
+          "ERP interno del grupo: un servicio por departamento, con solicitudes, tareas, calendario y avisos en tiempo real. Trabajo la parte de Producto y Tecnología.",
+        shot: {
+          src: "/projects/sgd.webp",
+          alt: "Pantalla del SGD de Grupo DELSUD",
+          width: 960,
+          height: 600,
+        },
+      },
       {
         name: "Cicaré",
         role: "Freelance",
@@ -153,18 +166,6 @@ export const es: Copy = {
         shot: {
           src: "/projects/cv-match.webp",
           alt: "Editor de CV Match",
-          width: 960,
-          height: 600,
-        },
-      },
-      {
-        name: "Bot de WhatsApp",
-        role: "Herramienta propia",
-        blurb:
-          "Herramienta de escritorio que envía un mensaje a una lista de contactos cargada desde un Excel.",
-        shot: {
-          src: "/projects/bot-de-whatsapp.webp",
-          alt: "Ventana del bot de WhatsApp",
           width: 960,
           height: 600,
         },

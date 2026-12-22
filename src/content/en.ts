@@ -65,7 +65,8 @@ export const en: Copy = {
         name: "Desarrollos Del Sud",
         year: "Jan — Aug 2026",
         status: "shipped",
-        blurb: "Land sales in instalments: CRM, collections management and institutional site.",
+        blurb:
+          "Land sales in instalments for Grupo DELSUD: CRM, collections management and institutional site.",
         detail:
           "Five repositories. I joined in the first weeks, took it to production and shipped it in August 2026. Today 15 people run it, over more than 200 contracts.",
         stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
@@ -82,9 +83,10 @@ export const en: Copy = {
         year: "2026",
         status: "building",
         blurb:
-          "Sports video SaaS: cameras at the venues, players buy their own match video or highlight.",
-        detail: "Video capture, processing and delivery, Mercado Pago checkout and object storage.",
-        stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
+          "Platform for sports venues: cameras on the pitches record the matches and players get their videos and best plays by subscription.",
+        detail:
+          "Picked back up and under construction: today the landing page and the data model are done. Next come the match catalogue, the player, payments and the venue panel.",
+        stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Tailwind CSS"],
         shot: {
           src: "/projects/dial-sport.webp",
           alt: "Dial Sport home page, with the match search",
@@ -95,6 +97,18 @@ export const en: Copy = {
     ],
     moreTitle: "More work",
     more: [
+      {
+        name: "SGD — Grupo DELSUD",
+        role: "In a team · In development",
+        blurb:
+          "The group's internal ERP: one service per department, with requests, tasks, calendar and real-time notifications. I work on the Product and Technology side.",
+        shot: {
+          src: "/projects/sgd.webp",
+          alt: "Screen of Grupo DELSUD's SGD",
+          width: 960,
+          height: 600,
+        },
+      },
       {
         name: "Cicaré",
         role: "Freelance",
@@ -151,17 +165,6 @@ export const en: Copy = {
         shot: {
           src: "/projects/cv-match.webp",
           alt: "CV Match editor",
-          width: 960,
-          height: 600,
-        },
-      },
-      {
-        name: "WhatsApp bot",
-        role: "Own tool",
-        blurb: "Desktop tool that sends a message to a list of contacts loaded from a spreadsheet.",
-        shot: {
-          src: "/projects/bot-de-whatsapp.webp",
-          alt: "WhatsApp bot window",
           width: 960,
           height: 600,
         },
