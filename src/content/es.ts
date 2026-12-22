@@ -34,7 +34,7 @@ export const es: Copy = {
   },
   work: {
     title: "Hecho y funcionando",
-    sub: "Dos sistemas en producción, con usuarios y plata de verdad adentro, y un tercero en construcción.",
+    sub: "Tres sistemas en producción, con usuarios y plata de verdad adentro.",
     statusLabel: {
       live: "En producción",
       shipped: "Entregado",
@@ -44,14 +44,15 @@ export const es: Copy = {
     projects: [
       {
         num: "01",
-        name: "Dial Sport",
+        name: "Dovvy",
         year: "2026",
         status: "live",
+        url: "https://dovvy.app",
         blurb:
-          "SaaS de venta de videos deportivos: cámaras en los complejos, el jugador compra su video o su highlight.",
+          "Red profesional B2B de talento creativo, hecha para 2winGs International Group LLC: perfil con reputación medible, retos, niveles y oportunidades.",
         detail:
-          "Captura, procesamiento y entrega de video, checkout con Mercado Pago y almacenamiento de objetos. En producción.",
-        stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
+          "Diseñé la arquitectura y lo construí como desarrollador y líder técnico: el panel del talento, el espacio de las empresas, el back office del equipo y las suscripciones con Stripe. En producción en dovvy.app.",
+        stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "React", "Cloudflare", "Stripe"],
       },
       {
         num: "02",
@@ -60,19 +61,107 @@ export const es: Copy = {
         status: "shipped",
         blurb: "Venta de lotes en cuotas: CRM, gestión de cobranza y web institucional.",
         detail:
-          "Cinco repositorios. Entré en las primeras semanas, lo llevé a producción y se entregó en agosto de 2026, incluido el saneamiento del CRM heredado.",
+          "Cinco repositorios. Entré en las primeras semanas, lo llevé a producción y se entregó en agosto de 2026. Hoy lo operan 15 personas sobre más de 200 contratos.",
         stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
+        shot: {
+          src: "/projects/desarrollos-del-sud.webp",
+          alt: "Pantalla de ingreso del sistema de Desarrollos Del Sud",
+          width: 960,
+          height: 600,
+        },
       },
       {
         num: "03",
-        name: "2winGs",
+        name: "Dial Sport",
         year: "2026",
-        status: "building",
+        status: "live",
         blurb:
-          "Red profesional B2B de talento creativo, con reputación, niveles y oportunidades curadas.",
+          "SaaS de venta de videos deportivos: cámaras en los complejos, el jugador compra su video o su highlight.",
         detail:
-          "Backend NestJS con PostgreSQL y Redis, front estático, archivos privados con enlaces firmados de vida corta. Como desarrollador y líder técnico.",
-        stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "Cloudflare"],
+          "Captura, procesamiento y entrega de video, checkout con Mercado Pago y almacenamiento de objetos. En producción.",
+        stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
+        shot: {
+          src: "/projects/dial-sport.webp",
+          alt: "Portada de Dial Sport, con el buscador de partidos",
+          width: 960,
+          height: 600,
+        },
+      },
+    ],
+    moreTitle: "Más trabajos",
+    more: [
+      {
+        name: "Cicaré",
+        role: "Freelance",
+        blurb:
+          "Portal de documentación técnica de helicópteros: permisos sobre datos sensibles, contenidos jerárquicos y flujos de aprobación.",
+        shot: {
+          src: "/projects/cicare.webp",
+          alt: "Pantalla de ingreso del portal de Cicaré",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Sistema Asclepio",
+        role: "En equipo · Cognitive Link",
+        blurb:
+          "Gestión clínica: pacientes, turnos y tratamientos, sincronización con Google Calendar y cobros por Mercado Pago.",
+        shot: {
+          src: "/projects/sistema-asclepio.webp",
+          alt: "Portada del Sistema Asclepio",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Sistema Inari",
+        role: "En equipo · Cognitive Link",
+        blurb:
+          "Plataforma de venta para varios comercios: stock, pedidos, entregas y un sitio público por comercio.",
+        shot: {
+          src: "/projects/sistema-inari.webp",
+          alt: "Pantalla del Sistema Inari",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Plagas Out",
+        role: "Freelance",
+        blurb:
+          "Sitio de un servicio de control de plagas, con formulario de contacto que envía mails reales.",
+        shot: {
+          src: "/projects/plagas-out.webp",
+          alt: "Portada del sitio de Plagas Out",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "CV Match",
+        role: "Producto propio",
+        url: "https://viccurzio.github.io/cv-match/",
+        blurb:
+          "Herramienta web para armar y adaptar un CV según el mercado y quién lo va a leer. Todo corre en el navegador.",
+        shot: {
+          src: "/projects/cv-match.webp",
+          alt: "Editor de CV Match",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Bot de WhatsApp",
+        role: "Herramienta propia",
+        blurb:
+          "Herramienta de escritorio que envía un mensaje a una lista de contactos cargada desde un Excel.",
+        shot: {
+          src: "/projects/bot-de-whatsapp.webp",
+          alt: "Ventana del bot de WhatsApp",
+          width: 960,
+          height: 600,
+        },
       },
     ],
   },
@@ -154,9 +243,9 @@ export const es: Copy = {
       "También diseño. No tercerizo la interfaz: si un sistema interno es horrible de usar, la gente vuelve al Excel. Ese es el punto.",
     ],
     stats: [
-      { value: "2", label: "Sistemas en producción" },
-      { value: "5", label: "Repos entregados en un proyecto" },
-      { value: "1", label: "SaaS con pagos reales" },
+      { value: "3", label: "Sistemas en producción" },
+      { value: "+200", label: "Contratos en el sistema de Del Sud" },
+      { value: "15", label: "Personas lo operan todos los días" },
       { value: "100%", label: "Del dato al deploy" },
     ],
     ctaCv: "Descargar CV",
@@ -178,6 +267,7 @@ export const es: Copy = {
     mailtoOpened:
       "Se abrió tu programa de correo con el mensaje listo. Si no pasó nada, escribime a",
     whatsapp: "Escribime por WhatsApp",
+    whatsappText: "Hola Victor, vi tu sitio y quiero consultarte por un proyecto.",
   },
   notFound: {
     title: "Esta página no existe.",

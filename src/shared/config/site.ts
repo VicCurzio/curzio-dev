@@ -13,16 +13,19 @@ export const SITE = {
   role: "Full stack developer",
   email: "victor.curzio@hotmail.com",
   github: "https://github.com/viccurzio",
+  /** Si es null, el enlace no se renderiza en ningun lado. */
+  linkedin: "https://linkedin.com/in/victor-roberto-curzio/" as string | null,
   /**
-   * Pendiente: falta la URL real del perfil. Mientras sea null, el enlace no
-   * se renderiza en ningun lado en vez de apuntar a una direccion inventada.
+   * Solo digitos, con codigo de pais y el 9 de los celulares argentinos
+   * (+54 9 221 542-4585). Si es null, el enlace no se renderiza.
    */
-  linkedin: null as string | null,
+  whatsapp: "5492215424585" as string | null,
   /**
-   * Pendiente: el numero de WhatsApp, solo digitos y con codigo de pais
-   * ("5491122334455"). Mientras sea null, el enlace no se renderiza.
+   * A donde manda el formulario si no se define `PUBLIC_CONTACT_ENDPOINT`.
+   * FormSubmit no pide cuenta: reenvia cada mensaje al correo de la URL. El
+   * primer envio dispara un mail de activacion que hay que aceptar una vez.
    */
-  whatsapp: null as string | null,
+  contactEndpoint: "https://formsubmit.co/ajax/victor.curzio@hotmail.com",
   cvPath: "/CV_Victor_Curzio.pdf",
   ogImage: "/og.png",
   themeColor: "#110e0b",

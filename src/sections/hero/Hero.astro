@@ -1,5 +1,6 @@
 ---
 import type { Copy } from "@/content";
+import { SITE } from "@/shared/config/site";
 import Button from "@/shared/ui/Button.astro";
 import Icon from "@/shared/ui/Icon.astro";
 
@@ -9,6 +10,9 @@ interface Props {
 
 const { copy } = Astro.props;
 const hero = copy.hero;
+const whatsappHref =
+  SITE.whatsapp &&
+  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(copy.contact.whatsappText)}`;
 ---
 
 <section class="hero">
@@ -33,7 +37,15 @@ const hero = copy.hero;
         {hero.ctaTalk}
         <Icon name="arrow-right" size={18} />
       </Button>
-      <Button href="#trabajo" variant="secondary">{hero.ctaWork}</Button>
+      {
+        whatsappHref && (
+          <Button href={whatsappHref} variant="secondary" rel="noopener" target="_blank">
+            <Icon name="message-circle" size={18} />
+            WhatsApp
+          </Button>
+        )
+      }
+      <Button href="#trabajo" variant="ghost">{hero.ctaWork}</Button>
     </div>
 
     <ul class="points">

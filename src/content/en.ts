@@ -34,7 +34,7 @@ export const en: Copy = {
   },
   work: {
     title: "Shipped and running",
-    sub: "Two systems in production, with real users and real money inside, and a third one being built.",
+    sub: "Three systems in production, with real users and real money inside.",
     statusLabel: {
       live: "In production",
       shipped: "Delivered",
@@ -44,14 +44,15 @@ export const en: Copy = {
     projects: [
       {
         num: "01",
-        name: "Dial Sport",
+        name: "Dovvy",
         year: "2026",
         status: "live",
+        url: "https://dovvy.app",
         blurb:
-          "Sports video SaaS: cameras at the venues, players buy their own match video or highlight.",
+          "B2B professional network for creative talent, built for 2winGs International Group LLC: a profile with measurable reputation, challenges, levels and opportunities.",
         detail:
-          "Video capture, processing and delivery, Mercado Pago checkout and object storage. Live in production.",
-        stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
+          "I designed the architecture and built it as developer and tech lead: the talent panel, the company workspace, the team back office and Stripe subscriptions. Live at dovvy.app.",
+        stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "React", "Cloudflare", "Stripe"],
       },
       {
         num: "02",
@@ -60,19 +61,105 @@ export const en: Copy = {
         status: "shipped",
         blurb: "Land sales in instalments: CRM, collections management and institutional site.",
         detail:
-          "Five repositories. I joined in the first weeks, took it to production and shipped it in August 2026, legacy CRM cleanup included.",
+          "Five repositories. I joined in the first weeks, took it to production and shipped it in August 2026. Today 15 people run it, over more than 200 contracts.",
         stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
+        shot: {
+          src: "/projects/desarrollos-del-sud.webp",
+          alt: "Sign-in screen of the Desarrollos Del Sud system",
+          width: 960,
+          height: 600,
+        },
       },
       {
         num: "03",
-        name: "2winGs",
+        name: "Dial Sport",
         year: "2026",
-        status: "building",
+        status: "live",
         blurb:
-          "B2B professional network for creative talent, with reputation, levels and curated opportunities.",
+          "Sports video SaaS: cameras at the venues, players buy their own match video or highlight.",
         detail:
-          "NestJS backend with PostgreSQL and Redis, static front, private files behind short-lived signed links. As developer and tech lead.",
-        stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "Cloudflare"],
+          "Video capture, processing and delivery, Mercado Pago checkout and object storage. Live in production.",
+        stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
+        shot: {
+          src: "/projects/dial-sport.webp",
+          alt: "Dial Sport home page, with the match search",
+          width: 960,
+          height: 600,
+        },
+      },
+    ],
+    moreTitle: "More work",
+    more: [
+      {
+        name: "Cicaré",
+        role: "Freelance",
+        blurb:
+          "Technical documentation portal for helicopters: permissions over sensitive data, hierarchical content and approval flows.",
+        shot: {
+          src: "/projects/cicare.webp",
+          alt: "Sign-in screen of the Cicaré portal",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Sistema Asclepio",
+        role: "In a team · Cognitive Link",
+        blurb:
+          "Clinic management: patients, appointments and treatments, Google Calendar sync and Mercado Pago payments.",
+        shot: {
+          src: "/projects/sistema-asclepio.webp",
+          alt: "Sistema Asclepio home page",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Sistema Inari",
+        role: "In a team · Cognitive Link",
+        blurb:
+          "Sales platform for multiple shops: stock, orders, deliveries and a public site per shop.",
+        shot: {
+          src: "/projects/sistema-inari.webp",
+          alt: "Sistema Inari screen",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "Plagas Out",
+        role: "Freelance",
+        blurb: "Site for a pest control service, with a contact form that sends real email.",
+        shot: {
+          src: "/projects/plagas-out.webp",
+          alt: "Plagas Out home page",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "CV Match",
+        role: "Own product",
+        url: "https://viccurzio.github.io/cv-match/",
+        blurb:
+          "Web tool to build and adapt a CV to the market and to who will read it. Everything runs in the browser.",
+        shot: {
+          src: "/projects/cv-match.webp",
+          alt: "CV Match editor",
+          width: 960,
+          height: 600,
+        },
+      },
+      {
+        name: "WhatsApp bot",
+        role: "Own tool",
+        blurb: "Desktop tool that sends a message to a list of contacts loaded from a spreadsheet.",
+        shot: {
+          src: "/projects/bot-de-whatsapp.webp",
+          alt: "WhatsApp bot window",
+          width: 960,
+          height: 600,
+        },
       },
     ],
   },
@@ -154,9 +241,9 @@ export const en: Copy = {
       "I design too. I don't outsource the interface: if an internal system is painful to use, people go back to the spreadsheet. That's the whole point.",
     ],
     stats: [
-      { value: "2", label: "Systems in production" },
-      { value: "5", label: "Repos shipped on one project" },
-      { value: "1", label: "SaaS taking real payments" },
+      { value: "3", label: "Systems in production" },
+      { value: "200+", label: "Contracts in the Del Sud system" },
+      { value: "15", label: "People run it every day" },
       { value: "100%", label: "Data model to deploy" },
     ],
     ctaCv: "Download CV",
@@ -178,6 +265,7 @@ export const en: Copy = {
     errorEmail: "Check the email: something is missing.",
     mailtoOpened: "Your mail app opened with the message ready. If nothing happened, write to",
     whatsapp: "Message me on WhatsApp",
+    whatsappText: "Hi Victor, I saw your site and I'd like to ask you about a project.",
   },
   notFound: {
     title: "This page doesn't exist.",

@@ -97,12 +97,8 @@ en cada push a `main` y en cada pull request.
 - Comprar el dominio `curzio.dev` y crear el proyecto en Cloudflare Pages.
 - Despues del primer deploy, pedir con `curl -I` un archivo que no exista bajo
   `/_astro/`: tiene que contestar 404 y no traer la cache larga.
-- Cargar el numero de WhatsApp en `src/shared/config/site.ts` (`whatsapp`,
-  solo digitos con codigo de pais). Mientras sea `null` el enlace no aparece.
-- Configurar `PUBLIC_CONTACT_ENDPOINT`: sin el, el formulario depende de que
-  la persona tenga un programa de correo instalado.
-- Capturas reales y enlace de cada caso: campos opcionales `shot` y `url` de
-  cada proyecto en `src/content/`. Las imagenes van en `public/`.
-- La URL de LinkedIn en `src/shared/config/site.ts` es `null` a proposito:
-  mientras no este, el enlace no se renderiza en vez de apuntar a una direccion
-  inventada.
+- El formulario manda por FormSubmit al correo de `contactEndpoint`
+  (`src/shared/config/site.ts`). El primer mensaje que se envie desde el
+  sitio publicado dispara un mail de activacion: hay que aceptarlo una vez.
+- Captura actual de Dovvy: campo opcional `shot` del caso en `src/content/`,
+  con la imagen en `public/projects/`.

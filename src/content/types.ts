@@ -26,7 +26,25 @@ export interface Project {
    * Captura real, servida desde `public/`. Sin ella el caso ocupa todo el
    * ancho: un hueco vacio se lee como sitio a medio hacer.
    */
-  shot?: { src: string; alt: string; width: number; height: number };
+  shot?: Shot;
+}
+
+/** Captura servida desde `public/`, con su medida para reservar el lugar. */
+export interface Shot {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+/** Un trabajo contado en una tarjeta: que es y que parte hice. */
+export interface MiniProject {
+  name: string;
+  /** En que caracter: "Freelance", "En equipo", "Producto propio". */
+  role: string;
+  blurb: string;
+  shot?: Shot;
+  url?: string;
 }
 
 export interface Service {
@@ -87,6 +105,8 @@ export interface Copy {
     /** Texto del enlace al sistema publicado. */
     visit: string;
     projects: Project[];
+    moreTitle: string;
+    more: MiniProject[];
   };
   services: {
     title: string;
@@ -125,6 +145,8 @@ export interface Copy {
     errorEmail: string;
     mailtoOpened: string;
     whatsapp: string;
+    /** Mensaje con el que abre el chat, para que no arranque en blanco. */
+    whatsappText: string;
   };
   notFound: {
     title: string;

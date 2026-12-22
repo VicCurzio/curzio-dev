@@ -47,6 +47,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
                 {project.url && (
                   <a class="visit" href={project.url} rel="noopener" target="_blank">
                     {work.visit}
+                    <span class="sr-only"> {project.name}</span>
                     <Icon name="arrow-up-right" size={16} />
                   </a>
                 )}
@@ -70,6 +71,41 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
         ))
       }
     </ol>
+
+    <div class="more">
+      <h3 class="more-title">{work.moreTitle}</h3>
+      <ul class="more-list">
+        {
+          work.more.map((item) => (
+            <li class="card">
+              {item.shot && (
+                <img
+                  class="card-image"
+                  src={item.shot.src}
+                  alt={item.shot.alt}
+                  width={item.shot.width}
+                  height={item.shot.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
+              <div class="card-text">
+                <p class="mono card-role">{item.role}</p>
+                <h4 class="card-name">{item.name}</h4>
+                <p class="card-blurb">{item.blurb}</p>
+                {item.url && (
+                  <a class="visit" href={item.url} rel="noopener" target="_blank">
+                    {work.visit}
+                    <span class="sr-only"> {item.name}</span>
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -171,6 +207,76 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
 
   .shot {
     margin: 0;
+  }
+
+  .more {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .more-title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-md);
+  }
+
+  .more-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+  }
+
+  .card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .card-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .card-role {
+    color: var(--text-dim);
+  }
+
+  .card-name {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+  }
+
+  .card-blurb {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* Solo para lector de pantalla: dice a que sitio lleva cada "Ver el sitio". */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .shot-image {

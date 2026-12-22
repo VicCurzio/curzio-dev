@@ -13,11 +13,13 @@ const { copy } = Astro.props;
 const contact = copy.contact;
 
 /**
- * Sin endpoint configurado el formulario abre el cliente de correo. Es el
- * modo por defecto a proposito: el sitio no depende de un servicio de
- * terceros para funcionar el dia uno. Ver `.env.example`.
+ * La variable de entorno gana; sin ella va el endpoint del sitio. Si los dos
+ * faltan, el formulario abre el cliente de correo. Ver `.env.example`.
  */
-const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
+const endpoint = PUBLIC_CONTACT_ENDPOINT ?? SITE.contactEndpoint ?? "";
+const whatsappHref =
+  SITE.whatsapp &&
+  `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`;
 ---
 
 <section id="contacto" class="section" aria-labelledby="contact-title">
@@ -29,14 +31,9 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
 
       <ul class="direct">
         {
-          SITE.whatsapp && (
+          whatsappHref && (
             <li>
-              <a
-                class="direct-link"
-                href={`https://wa.me/${SITE.whatsapp}`}
-                rel="noopener"
-                target="_blank"
-              >
+              <a class="direct-link" href={whatsappHref} rel="noopener" target="_blank">
                 <Icon name="message-circle" size={18} />
                 {contact.whatsapp}
                 <Icon name="arrow-up-right" size={14} />
@@ -79,6 +76,8 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
       novalidate
     >
       <p class="hint">{contact.allRequired}</p>
+      <!-- Asunto del correo que llega. Un servicio que no lo usa lo ignora. -->
+      <input type="hidden" name="_subject" value={`${SITE.domain} — ${contact.title}`} />
 
       <div class="field">
         <label class="label" for="contact-name">{contact.fieldName}</label>
