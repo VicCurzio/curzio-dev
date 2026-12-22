@@ -11,10 +11,12 @@ const { copy } = Astro.props;
 const active = copy.locale as Locale;
 const home = LOCALE_PREFIX[active];
 
+// En el mismo orden en que las secciones aparecen en la pagina (lo decide
+// `Home.astro`): un menu en otro orden hace saltar para adelante y para atras.
 const links = [
-  { href: "#trabajo", label: copy.nav.work },
   { href: "#servicios", label: copy.nav.services },
   { href: "#proceso", label: copy.nav.process },
+  { href: "#trabajo", label: copy.nav.work },
   { href: "#sobre", label: copy.nav.about },
 ];
 ---
