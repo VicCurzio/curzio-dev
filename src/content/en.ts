@@ -140,9 +140,9 @@ export const en: Copy = {
     more: [
       {
         name: "SGD — Grupo DELSUD",
-        role: "In a team · In development",
+        role: "In a team · In production",
         blurb:
-          "The group's internal ERP: one service per department, with requests, tasks, calendar and real-time notifications. I delivered the Product and Technology module and now work on HR and self-service.",
+          "The group's internal ERP: one service per department, with requests, tasks, calendar and real-time notifications. Delivered and in use; I keep adding modules: HR and self-service.",
         shot: {
           src: "/projects/sgd.webp",
           alt: "Screen of Grupo DELSUD's SGD",
@@ -188,7 +188,7 @@ export const en: Copy = {
       },
       {
         name: "Plagas Out",
-        role: "Freelance",
+        role: "Freelance · In production",
         blurb: "Site for a pest control service, with a contact form that sends real email.",
         shot: {
           src: "/projects/plagas-out.webp",
@@ -290,7 +290,7 @@ export const en: Copy = {
       "I design too. I don't outsource the interface: if an internal system is painful to use, people go back to the spreadsheet. That's the whole point.",
     ],
     stats: [
-      { value: "2", label: "Systems in production" },
+      { value: "6", label: "Systems in production, own and team-built" },
       { value: "200+", label: "Contracts in the Del Sud system" },
       { value: "15", label: "People run it every day" },
       { value: "100%", label: "Data model to deploy" },

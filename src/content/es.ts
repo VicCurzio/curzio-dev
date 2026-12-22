@@ -130,9 +130,9 @@ export const es: Copy = {
     more: [
       {
         name: "SGD — Grupo DELSUD",
-        role: "En equipo · En desarrollo",
+        role: "En equipo · En producción",
         blurb:
-          "ERP interno del grupo: un servicio por departamento, con solicitudes, tareas, calendario y avisos en tiempo real. Entregué el módulo de Producto y Tecnología y hoy trabajo en RR. HH. y autogestión.",
+          "ERP interno del grupo: un servicio por departamento, con solicitudes, tareas, calendario y avisos en tiempo real. Entregado y en uso; hoy sigo sumando módulos: RR. HH. y autogestión.",
         shot: {
           src: "/projects/sgd.webp",
           alt: "Pantalla del SGD de Grupo DELSUD",
@@ -178,7 +178,7 @@ export const es: Copy = {
       },
       {
         name: "Plagas Out",
-        role: "Freelance",
+        role: "Freelance · En producción",
         blurb:
           "Sitio de un servicio de control de plagas, con formulario de contacto que envía mails reales.",
         shot: {
@@ -281,7 +281,7 @@ export const es: Copy = {
       "También diseño. No tercerizo la interfaz: si un sistema interno es horrible de usar, la gente vuelve al Excel. Ese es el punto.",
     ],
     stats: [
-      { value: "2", label: "Sistemas en producción" },
+      { value: "6", label: "Sistemas en producción, propios y en equipo" },
       { value: "+200", label: "Contratos en el sistema de Del Sud" },
       { value: "15", label: "Personas lo operan todos los días" },
       { value: "100%", label: "Del dato al deploy" },
