@@ -53,6 +53,12 @@ export const en: Copy = {
         detail:
           "I designed the architecture and built it as developer and tech lead: the talent panel, the company workspace, the team back office and Stripe subscriptions. Live at dovvy.app.",
         stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "React", "Cloudflare", "Stripe"],
+        shot: {
+          src: "/projects/dovvy.webp",
+          alt: "Dovvy home page: less résumé, more proof",
+          width: 960,
+          height: 600,
+        },
       },
       {
         num: "02",

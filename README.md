@@ -100,5 +100,3 @@ en cada push a `main` y en cada pull request.
 - El formulario manda por FormSubmit al correo de `contactEndpoint`
   (`src/shared/config/site.ts`). El primer mensaje que se envie desde el
   sitio publicado dispara un mail de activacion: hay que aceptarlo una vez.
-- Captura actual de Dovvy: campo opcional `shot` del caso en `src/content/`,
-  con la imagen en `public/projects/`.
