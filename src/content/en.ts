@@ -4,9 +4,9 @@ export const en: Copy = {
   locale: "en",
   htmlLang: "en",
   meta: {
-    title: "Victor R. Curzio — Full stack developer",
+    title: "Custom web systems for growing businesses — Victor R. Curzio",
     description:
-      "Custom web systems, dashboards, integrations and automation. From the data model to the deploy, with nobody in between. Argentina, working remotely.",
+      "Custom management systems, dashboards, integrations and automation for small businesses and startups. Fixed price, progress every week. Argentina, working remotely.",
     ogAlt: "Victor R. Curzio, full stack developer",
   },
   nav: {
@@ -23,19 +23,24 @@ export const en: Copy = {
     status: "Available for new projects",
     titleLead: "Systems companies use",
     titleAccent: "every single day.",
-    sub: "Full stack. I design the interface and the infrastructure behind it: from the data model to the deploy, with nobody in between.",
-    ctaWork: "See the work",
-    ctaTalk: "Get in touch",
-    ctaCv: "Download CV",
+    sub: "I build management systems, dashboards and automation for small businesses and startups. You work directly with me, from the first call to the system in production.",
+    ctaWork: "See shipped work",
+    ctaTalk: "Tell me about your project",
+    points: [
+      "Fixed price before we start",
+      "Progress every week that you can try",
+      "I reply same day",
+    ],
   },
   work: {
     title: "Shipped and running",
-    sub: "Three real systems, with real users and real money inside.",
+    sub: "Two systems in production, with real users and real money inside, and a third one being built.",
     statusLabel: {
       live: "In production",
       shipped: "Delivered",
       building: "In development",
     },
+    visit: "Visit the site",
     projects: [
       {
         num: "01",
@@ -47,7 +52,6 @@ export const en: Copy = {
         detail:
           "Video capture, processing and delivery, Mercado Pago checkout and object storage. Live in production.",
         stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
-        shot: "player + checkout",
       },
       {
         num: "02",
@@ -58,7 +62,6 @@ export const en: Copy = {
         detail:
           "Five repositories. I joined in the first weeks, took it to production and shipped it in August 2026, legacy CRM cleanup included.",
         stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
-        shot: "CRM + collections",
       },
       {
         num: "03",
@@ -70,7 +73,6 @@ export const en: Copy = {
         detail:
           "NestJS backend with PostgreSQL and Redis, static front, private files behind short-lived signed links. As developer and tech lead.",
         stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "Cloudflare"],
-        shot: "B2B feed",
       },
     ],
   },
@@ -147,16 +149,17 @@ export const en: Copy = {
   about: {
     title: "About",
     paragraphs: [
-      "I'm a full stack developer. I hold a dev job and run my own projects end to end, so I'm used to both rhythms: shipping with a team, and shipping alone.",
+      "I'm a full stack developer. I run projects end to end and I also work inside a team, so I'm used to both rhythms: coordinating with others, and shipping alone.",
       "My specialty is internal management systems and SaaS that has to actually work, with real users, real payments and data you cannot lose. That means designing the data model before the screen, and owning the deploy, the backups and the monitoring.",
       "I design too. I don't outsource the interface: if an internal system is painful to use, people go back to the spreadsheet. That's the whole point.",
     ],
     stats: [
-      { value: "3", label: "Systems in production" },
+      { value: "2", label: "Systems in production" },
       { value: "5", label: "Repos shipped on one project" },
       { value: "1", label: "SaaS taking real payments" },
       { value: "100%", label: "Data model to deploy" },
     ],
+    ctaCv: "Download CV",
   },
   contact: {
     title: "Tell me what you need built.",
@@ -174,6 +177,7 @@ export const en: Copy = {
     errorRequired: "Fill in this field.",
     errorEmail: "Check the email: something is missing.",
     mailtoOpened: "Your mail app opened with the message ready. If nothing happened, write to",
+    whatsapp: "Message me on WhatsApp",
   },
   notFound: {
     title: "This page doesn't exist.",

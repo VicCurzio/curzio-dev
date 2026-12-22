@@ -1,6 +1,5 @@
 ---
 import type { Copy } from "@/content";
-import { SITE } from "@/shared/config/site";
 import Button from "@/shared/ui/Button.astro";
 import Icon from "@/shared/ui/Icon.astro";
 
@@ -29,16 +28,24 @@ const hero = copy.hero;
     <p class="sub">{hero.sub}</p>
 
     <div class="actions">
-      <Button href="#trabajo">
-        {hero.ctaWork}
+      <!-- El primario es el contacto: es lo unico que trae un cliente. -->
+      <Button href="#contacto">
+        {hero.ctaTalk}
         <Icon name="arrow-right" size={18} />
       </Button>
-      <Button href="#contacto" variant="secondary">{hero.ctaTalk}</Button>
-      <Button href={SITE.cvPath} variant="ghost" download>
-        <Icon name="download" size={18} />
-        {hero.ctaCv}
-      </Button>
+      <Button href="#trabajo" variant="secondary">{hero.ctaWork}</Button>
     </div>
+
+    <ul class="points">
+      {
+        hero.points.map((point) => (
+          <li class="point">
+            <Icon name="check" size={16} class="point-icon" />
+            {point}
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -115,5 +122,27 @@ const hero = copy.hero;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-3);
+  }
+
+  .points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .point {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .point :global(.point-icon) {
+    flex: none;
+    color: var(--accent);
   }
 </style>

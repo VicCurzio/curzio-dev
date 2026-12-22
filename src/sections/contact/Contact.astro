@@ -28,6 +28,22 @@ const endpoint = PUBLIC_CONTACT_ENDPOINT ?? "";
       <p class="sub">{contact.sub}</p>
 
       <ul class="direct">
+        {
+          SITE.whatsapp && (
+            <li>
+              <a
+                class="direct-link"
+                href={`https://wa.me/${SITE.whatsapp}`}
+                rel="noopener"
+                target="_blank"
+              >
+                <Icon name="message-circle" size={18} />
+                {contact.whatsapp}
+                <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+          )
+        }
         <li>
           <a class="direct-link" href={`mailto:${SITE.email}`}>
             <Icon name="mail" size={18} />

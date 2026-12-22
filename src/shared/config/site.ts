@@ -18,6 +18,11 @@ export const SITE = {
    * se renderiza en ningun lado en vez de apuntar a una direccion inventada.
    */
   linkedin: null as string | null,
+  /**
+   * Pendiente: el numero de WhatsApp, solo digitos y con codigo de pais
+   * ("5491122334455"). Mientras sea null, el enlace no se renderiza.
+   */
+  whatsapp: null as string | null,
   cvPath: "/CV_Victor_Curzio.pdf",
   ogImage: "/og.png",
   themeColor: "#110e0b",

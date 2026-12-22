@@ -4,9 +4,9 @@ export const es: Copy = {
   locale: "es",
   htmlLang: "es-AR",
   meta: {
-    title: "Victor R. Curzio — Desarrollador full stack",
+    title: "Sistemas web a medida para PyMEs — Victor R. Curzio",
     description:
-      "Sistemas web a medida, dashboards, integraciones y automatizaciones. Del modelo de datos al deploy, sin intermediarios. Argentina, trabajo remoto.",
+      "Sistemas de gestión, paneles, integraciones y automatizaciones a medida para PyMEs y startups. Precio cerrado y avances cada semana. Argentina, trabajo remoto.",
     ogAlt: "Victor R. Curzio, desarrollador full stack",
   },
   nav: {
@@ -23,19 +23,24 @@ export const es: Copy = {
     status: "Disponible para proyectos nuevos",
     titleLead: "Sistemas que las empresas usan",
     titleAccent: "todos los días.",
-    sub: "Full stack. Diseño la interfaz y también la infraestructura que la sostiene: del modelo de datos al deploy, sin intermediarios.",
-    ctaWork: "Ver el trabajo",
-    ctaTalk: "Hablemos",
-    ctaCv: "Descargar CV",
+    sub: "Desarrollo sistemas de gestión, paneles y automatizaciones para PyMEs y startups. Trabajás directo conmigo, de la primera charla al sistema en producción.",
+    ctaWork: "Ver trabajos hechos",
+    ctaTalk: "Contame tu proyecto",
+    points: [
+      "Precio cerrado antes de empezar",
+      "Avances cada semana que podés probar",
+      "Respondo en el día",
+    ],
   },
   work: {
     title: "Hecho y funcionando",
-    sub: "Tres sistemas reales, con usuarios y plata de verdad adentro.",
+    sub: "Dos sistemas en producción, con usuarios y plata de verdad adentro, y un tercero en construcción.",
     statusLabel: {
       live: "En producción",
       shipped: "Entregado",
       building: "En desarrollo",
     },
+    visit: "Ver el sitio",
     projects: [
       {
         num: "01",
@@ -47,7 +52,6 @@ export const es: Copy = {
         detail:
           "Captura, procesamiento y entrega de video, checkout con Mercado Pago y almacenamiento de objetos. En producción.",
         stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
-        shot: "player + checkout",
       },
       {
         num: "02",
@@ -58,7 +62,6 @@ export const es: Copy = {
         detail:
           "Cinco repositorios. Entré en las primeras semanas, lo llevé a producción y se entregó en agosto de 2026, incluido el saneamiento del CRM heredado.",
         stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
-        shot: "CRM + cobranzas",
       },
       {
         num: "03",
@@ -70,7 +73,6 @@ export const es: Copy = {
         detail:
           "Backend NestJS con PostgreSQL y Redis, front estático, archivos privados con enlaces firmados de vida corta. Como desarrollador y líder técnico.",
         stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "Cloudflare"],
-        shot: "feed B2B",
       },
     ],
   },
@@ -147,16 +149,17 @@ export const es: Copy = {
   about: {
     title: "Sobre mí",
     paragraphs: [
-      "Soy desarrollador full stack. Trabajo en relación de dependencia y además llevo proyectos propios de punta a punta, así que estoy acostumbrado a los dos ritmos: el de un equipo y el de entregar solo.",
+      "Soy desarrollador full stack. Llevo proyectos de punta a punta y también trabajo dentro de un equipo, así que estoy acostumbrado a los dos ritmos: el de coordinar con otros y el de entregar solo.",
       "Mi especialidad son los sistemas internos de gestión y los SaaS que tienen que funcionar de verdad, con usuarios reales, pagos reales y datos que no se pueden perder. Eso significa pensar el modelo de datos antes que la pantalla, y hacerme cargo del deploy, los backups y el monitoreo.",
       "También diseño. No tercerizo la interfaz: si un sistema interno es horrible de usar, la gente vuelve al Excel. Ese es el punto.",
     ],
     stats: [
-      { value: "3", label: "Sistemas en producción" },
+      { value: "2", label: "Sistemas en producción" },
       { value: "5", label: "Repos entregados en un proyecto" },
       { value: "1", label: "SaaS con pagos reales" },
       { value: "100%", label: "Del dato al deploy" },
     ],
+    ctaCv: "Descargar CV",
   },
   contact: {
     title: "Contame qué necesitás construir.",
@@ -174,6 +177,7 @@ export const es: Copy = {
     errorEmail: "Revisá el email: le falta algo.",
     mailtoOpened:
       "Se abrió tu programa de correo con el mensaje listo. Si no pasó nada, escribime a",
+    whatsapp: "Escribime por WhatsApp",
   },
   notFound: {
     title: "Esta página no existe.",

@@ -20,8 +20,13 @@ export interface Project {
   /** Dos lineas: como esta resuelto y donde esta hoy. */
   detail: string;
   stack: string[];
-  /** Texto del hueco de captura, hasta que haya capturas reales. */
-  shot: string;
+  /** Direccion publica del sistema. Sin ella no se muestra enlace. */
+  url?: string;
+  /**
+   * Captura real, servida desde `public/`. Sin ella el caso ocupa todo el
+   * ancho: un hueco vacio se lee como sitio a medio hacer.
+   */
+  shot?: { src: string; alt: string; width: number; height: number };
 }
 
 export interface Service {
@@ -72,12 +77,15 @@ export interface Copy {
     sub: string;
     ctaWork: string;
     ctaTalk: string;
-    ctaCv: string;
+    /** Lo que el cliente se lleva, dicho en una linea cada cosa. */
+    points: string[];
   };
   work: {
     title: string;
     sub: string;
     statusLabel: Record<ProjectStatus, string>;
+    /** Texto del enlace al sistema publicado. */
+    visit: string;
     projects: Project[];
   };
   services: {
@@ -99,6 +107,7 @@ export interface Copy {
     title: string;
     paragraphs: string[];
     stats: Stat[];
+    ctaCv: string;
   };
   contact: {
     title: string;
@@ -115,6 +124,7 @@ export interface Copy {
     errorRequired: string;
     errorEmail: string;
     mailtoOpened: string;
+    whatsapp: string;
   };
   notFound: {
     title: string;

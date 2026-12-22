@@ -1,5 +1,6 @@
 ---
 import type { Copy, ProjectStatus } from "@/content";
+import Icon from "@/shared/ui/Icon.astro";
 import SectionHeader from "@/shared/ui/SectionHeader.astro";
 import Tag from "@/shared/ui/Tag.astro";
 
@@ -19,7 +20,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
 
 <section id="trabajo" class="section" aria-labelledby="work-title">
   <div class="page stack">
-    <SectionHeader index="01 / work" id="work-title" title={work.title} sub={work.sub} />
+    <SectionHeader index="03 / work" id="work-title" title={work.title} sub={work.sub} />
 
     <ol class="list">
       {
@@ -32,7 +33,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
               <Tag tone={TONE[project.status]}>{work.statusLabel[project.status]}</Tag>
             </div>
 
-            <div class="body">
+            <div class:list={["body", { "with-shot": project.shot }]}>
               <div class="text">
                 <p class="blurb">{project.blurb}</p>
                 <p class="detail">{project.detail}</p>
@@ -43,13 +44,27 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
                     </li>
                   ))}
                 </ul>
+                {project.url && (
+                  <a class="visit" href={project.url} rel="noopener" target="_blank">
+                    {work.visit}
+                    <Icon name="arrow-up-right" size={16} />
+                  </a>
+                )}
               </div>
 
-              <figure class="shot">
-                <div class="shot-frame">
-                  <span class="mono shot-label">{project.shot}</span>
-                </div>
-              </figure>
+              {project.shot && (
+                <figure class="shot">
+                  <img
+                    class="shot-image"
+                    src={project.shot.src}
+                    alt={project.shot.alt}
+                    width={project.shot.width}
+                    height={project.shot.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              )}
             </div>
           </li>
         ))
@@ -109,9 +124,23 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
 
   .body {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: var(--space-8);
     align-items: start;
+  }
+
+  /* Dos columnas solo si hay captura: sin ella el texto no deja un hueco. */
+  .body.with-shot {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+
+  .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    align-self: flex-start;
+    color: var(--accent);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
   }
 
   .text {
@@ -144,17 +173,11 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     margin: 0;
   }
 
-  /* Hueco de captura: dice que va a haber ahi, no finge una imagen. */
-  .shot-frame {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 16 / 10;
-    border: 1px dashed var(--border);
+  .shot-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border-soft);
     border-radius: var(--radius-lg);
-    background: var(--surface);
-  }
-
-  .shot-label {
-    color: var(--text-dim);
   }
 </style>
