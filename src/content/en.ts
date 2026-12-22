@@ -101,7 +101,7 @@ export const en: Copy = {
         name: "SGD — Grupo DELSUD",
         role: "In a team · In development",
         blurb:
-          "The group's internal ERP: one service per department, with requests, tasks, calendar and real-time notifications. I work on the Product and Technology side.",
+          "The group's internal ERP: one service per department, with requests, tasks, calendar and real-time notifications. I delivered the Product and Technology module and now work on HR and self-service.",
         shot: {
           src: "/projects/sgd.webp",
           alt: "Screen of Grupo DELSUD's SGD",

@@ -101,7 +101,7 @@ export const es: Copy = {
         name: "SGD — Grupo DELSUD",
         role: "En equipo · En desarrollo",
         blurb:
-          "ERP interno del grupo: un servicio por departamento, con solicitudes, tareas, calendario y avisos en tiempo real. Trabajo la parte de Producto y Tecnología.",
+          "ERP interno del grupo: un servicio por departamento, con solicitudes, tareas, calendario y avisos en tiempo real. Entregué el módulo de Producto y Tecnología y hoy trabajo en RR. HH. y autogestión.",
         shot: {
           src: "/projects/sgd.webp",
           alt: "Pantalla del SGD de Grupo DELSUD",
