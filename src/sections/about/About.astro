@@ -75,7 +75,7 @@ const about = copy.about;
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-4);
     margin: 0;
   }
@@ -103,7 +103,8 @@ const about = copy.about;
 
   .value {
     font-family: var(--font-heading);
-    font-size: var(--text-2xl);
+    /* Se achica en pantallas angostas: "100%" a 48px no entra en media columna. */
+    font-size: clamp(var(--text-xl), 9vw, var(--text-2xl));
     font-weight: var(--weight-bold);
     line-height: 1;
     letter-spacing: var(--tracking-lg);

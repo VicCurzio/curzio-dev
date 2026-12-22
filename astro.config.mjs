@@ -17,8 +17,8 @@ export default defineConfig({
   },
   env: {
     schema: {
-      // Endpoint del formulario de contacto. Si falta, el formulario cae a
-      // `mailto:` y el sitio sigue funcionando: por eso es opcional.
+      // Endpoint del formulario de contacto. Si falta se usa `contactEndpoint`
+      // de `src/shared/config/site.ts`: por eso es opcional.
       PUBLIC_CONTACT_ENDPOINT: envField.string({
         context: "client",
         access: "public",

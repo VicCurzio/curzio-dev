@@ -65,7 +65,7 @@ export const es: Copy = {
   },
   work: {
     title: "Hecho y funcionando",
-    sub: "Dos sistemas en producción, con usuarios y plata de verdad adentro, y un tercero en desarrollo.",
+    sub: "Sistemas reales, con usuarios y plata de verdad adentro. Estos tres son los más recientes.",
     statusLabel: {
       live: "En producción",
       shipped: "Entregado",

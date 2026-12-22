@@ -25,7 +25,10 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  /* Lugar para la barra de pestanas fija, que si no tapa el pie. */
+}
+
+/* Lugar para la barra de pestanas fija, solo en la pagina que la tiene. */
+body:has([data-sheet-tabs]) {
   padding-bottom: var(--tabs-height);
 }
 

@@ -1,8 +1,14 @@
 # curzio.dev
 
 Sitio comercial de Victor R. Curzio, desarrollador full stack freelance. Astro
-estatico, en espanol e ingles, sin JavaScript de cliente salvo lo que una
-seccion necesite.
+estatico, en espanol e ingles. La idea visual es una sola: el sitio es una
+planilla que se vuelve sistema.
+
+El JavaScript de cliente es poco y prescindible: sin el, todo el contenido
+esta visible y quieto. Las animaciones las maneja `src/shared/lib/motion.ts`
+por atributos (`data-reveal`, `data-count`, `data-tilt`), arrancan en pausa
+para quien pidio menos movimiento al sistema, y se frenan con el boton de la
+barra de abajo.
 
 **En produccion:** todavia no. El sitio compila y esta listo para Cloudflare
 Pages; falta comprar el dominio `curzio.dev` y conectar el repo.

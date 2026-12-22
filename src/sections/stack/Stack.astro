@@ -101,8 +101,33 @@ const LETTERS = ["A", "B", "C", "D", "E", "F"];
 
   .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
+  }
+
+  /*
+   * Con las columnas apiladas no hay una fila de la que colgarlas: la linea
+   * y los nodos se van, porque caerian encima de la columna de arriba.
+   */
+  @media (max-width: 1040px) {
+    .board {
+      padding-top: 0;
+    }
+
+    .flow,
+    .node {
+      display: none;
+    }
+
+    .groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   .group {

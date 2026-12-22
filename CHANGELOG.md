@@ -9,7 +9,12 @@ internos quedan en los commits. Una version se cierra con
 ### Nuevo
 
 - Las dos portadas, en espanol y en ingles.
-- Formulario de contacto, que sin servicio configurado abre el correo.
+- El sitio es una planilla que se vuelve sistema: en la portada la misma
+  cobranza se ve como un Excel desordenado y como un sistema, y todas las
+  secciones se mueven. Abajo hay un boton que pausa las animaciones.
+- Casos con captura real: Dovvy., Cicare y Dial Sport, y seis trabajos mas.
+- Contacto por WhatsApp, ademas del formulario, que envia sin depender del
+  programa de correo de quien escribe.
 - Imagen para compartir y favicon.
 
 ### Arreglado
