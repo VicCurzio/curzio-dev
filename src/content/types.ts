@@ -37,6 +37,24 @@ export interface Shot {
   height: number;
 }
 
+/**
+ * La demostracion de la portada: la misma cobranza contada dos veces, en una
+ * planilla desordenada y en un sistema. Es un ejemplo dibujado, no un caso.
+ */
+export interface Demo {
+  label: string;
+  before: string;
+  after: string;
+  caption: string;
+  file: string;
+  headers: string[];
+  rows: string[][];
+  title: string;
+  kpis: Stat[];
+  items: { name: string; detail: string; status: string; tone: ProjectStatus }[];
+  action: string;
+}
+
 /** Un trabajo contado en una tarjeta: que es y que parte hice. */
 export interface MiniProject {
   name: string;
@@ -87,6 +105,10 @@ export interface Copy {
     contact: string;
     skip: string;
     langLabel: string;
+    /** Nombre de la barra de pestanas de abajo, para lector de pantalla. */
+    tabsLabel: string;
+    /** Boton que frena todo lo que se mueve. Apretado = en pausa. */
+    motionPause: string;
   };
   hero: {
     status: string;
@@ -97,6 +119,9 @@ export interface Copy {
     ctaTalk: string;
     /** Lo que el cliente se lleva, dicho en una linea cada cosa. */
     points: string[];
+    /** Lo que se "escribe" en la barra de formulas. */
+    formula: string;
+    demo: Demo;
   };
   work: {
     title: string;

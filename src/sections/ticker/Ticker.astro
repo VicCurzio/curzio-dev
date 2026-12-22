@@ -1,0 +1,92 @@
+---
+/**
+ * Cinta que pasa: lo que se construye, en letra gigante y sin parar.
+ *
+ * Es decorativa (el mismo contenido esta escrito en Servicios), asi que va
+ * fuera del arbol de accesibilidad. Se frena al pasarle el puntero por encima
+ * y con el boton de pausa de la barra de abajo.
+ */
+import type { Copy } from "@/content";
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+const words = copy.services.items.map((service) => service.name);
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    {
+      [0, 1].map(() => (
+        <ul class="run">
+          {words.map((word, i) => (
+            <li class:list={["word", { hollow: i % 2 === 1 }]}>
+              {word}
+              <span class="mark" />
+            </li>
+          ))}
+        </ul>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    padding-block: var(--space-6);
+    border-block: 1px solid var(--border);
+    background: var(--bg);
+  }
+
+  .track {
+    display: flex;
+    width: max-content;
+    animation: slide 38s linear infinite;
+  }
+
+  .ticker:hover .track {
+    animation-play-state: paused;
+  }
+
+  .run {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .word {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding-right: var(--space-8);
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: var(--tracking-lg);
+    white-space: nowrap;
+  }
+
+  /* Una si y una no van solo con el contorno: el ojo no se acostumbra. */
+  .hollow {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent);
+  }
+
+  .mark {
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+  }
+
+  @keyframes slide {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

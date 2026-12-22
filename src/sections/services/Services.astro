@@ -19,17 +19,24 @@ const services = copy.services;
       sub={services.sub}
     />
 
-    <ul class="grid">
+    <!--
+      Los servicios son filas de una planilla: numero de fila a la izquierda,
+      y la fila bajo el puntero queda seleccionada como una celda.
+    -->
+    <ol class="rows">
       {
         services.items.map((service, i) => (
-          <li class="card reveal">
-            <span class="mono num">{String(i + 1).padStart(2, "0")}</span>
+          <li class="row" data-reveal style={`--i: ${i}`}>
+            <span class="mono rn" aria-hidden="true">
+              {i + 1}
+            </span>
             <h3 class="name">{service.name}</h3>
             <p class="desc">{service.desc}</p>
+            <span class="fill" aria-hidden="true" />
           </li>
         ))
       }
-    </ul>
+    </ol>
   </div>
 </section>
 
@@ -44,106 +51,108 @@ const services = copy.services;
     gap: var(--space-12);
   }
 
-  /*
-   * Mosaico: el primer servicio es el que mas se vende y ocupa cuatro
-   * casillas; los dos ultimos cierran la fila de abajo. En pantallas chicas
-   * vuelve a ser una lista, en el mismo orden del marcado.
-   */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-4);
+  .rows {
     margin: 0;
     padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
     list-style: none;
   }
 
-  .card {
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    transition: background var(--dur-base) var(--ease-out);
+  }
+
+  .row:last-child {
+    border-bottom: 0;
+  }
+
+  .rn {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-6);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-xl);
-    background: var(--surface);
-    transition: border-color var(--dur-base) var(--ease-out);
-  }
-
-  /* Sin elevacion: la tarjeta no es clickeable y no tiene que parecerlo. */
-  .card:hover {
-    border-color: var(--accent-edge);
-  }
-
-  .card:first-child {
-    grid-column: span 2;
-    grid-row: span 2;
-    justify-content: flex-end;
-    gap: var(--space-4);
-    padding: var(--space-8);
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-
-  .card:nth-last-child(-n + 2) {
-    grid-column: span 2;
-  }
-
-  .num {
-    color: var(--accent);
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    border-right: 1px solid var(--border);
+    background: var(--surface-raised);
+    color: var(--text-dim);
+    transition:
+      background var(--dur-base) var(--ease-out),
+      color var(--dur-base) var(--ease-out);
   }
 
   .name {
+    padding: var(--space-6);
     font-family: var(--font-heading);
-    font-size: var(--text-md);
-    font-weight: var(--weight-semibold);
+    font-size: clamp(var(--text-lg), 3vw, var(--text-xl));
+    font-weight: var(--weight-bold);
     line-height: var(--leading-title);
+    letter-spacing: var(--tracking-md);
+    transition:
+      color var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
   }
 
   .desc {
+    padding: var(--space-6);
+    border-left: 1px solid var(--border);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
     color: var(--text-muted);
     font-size: var(--text-sm);
   }
 
-  .card:first-child .num {
-    margin-bottom: auto;
+  /* El borde de seleccion: se dibuja de izquierda a derecha al pasar. */
+  .fill {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--accent);
+    pointer-events: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 450ms var(--ease-out);
+  }
+
+  .row:hover {
+    background: var(--accent-wash);
+  }
+
+  .row:hover .fill {
+    clip-path: inset(0);
+  }
+
+  .row:hover .rn {
+    background: var(--accent);
     color: var(--accent-ink);
   }
 
-  .card:first-child .name {
-    font-size: var(--text-title);
-    font-weight: var(--weight-bold);
-    letter-spacing: var(--tracking-lg);
+  .row:hover .name {
+    color: var(--accent);
+    transform: translateX(8px);
   }
 
-  .card:first-child .desc {
-    max-width: 40ch;
-    color: var(--accent-ink);
-    font-size: var(--text-md);
-  }
-
-  @media (max-width: 900px) {
-    .grid {
-      grid-template-columns: repeat(2, 1fr);
+  @media (max-width: 720px) {
+    .row {
+      grid-template-columns: 40px minmax(0, 1fr);
     }
 
-    .card:first-child {
-      grid-row: auto;
-      min-height: 280px;
+    .rn {
+      grid-row: span 2;
     }
 
-    .card:nth-last-child(-n + 2) {
-      grid-column: auto;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .grid {
-      grid-template-columns: 1fr;
+    .name {
+      padding: var(--space-4) var(--space-4) var(--space-1);
     }
 
-    .card:first-child {
-      grid-column: auto;
+    .desc {
+      padding: 0 var(--space-4) var(--space-4);
+      border-left: 0;
     }
   }
 </style>

@@ -25,7 +25,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     <ol class="list">
       {
         work.projects.map((project) => (
-          <li class="project reveal">
+          <li class="project" data-reveal>
             <div class="head">
               <span class="mono num">{project.num}</span>
               <h3 class="name">{project.name}</h3>
@@ -54,7 +54,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
               </div>
 
               {project.shot && (
-                <figure class="shot">
+                <figure class="shot" data-tilt data-reveal="wipe">
                   <div class="chrome" aria-hidden="true">
                     <span class="chrome-dot" />
                     <span class="chrome-dot" />
@@ -81,8 +81,8 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
       <h3 class="more-title">{work.moreTitle}</h3>
       <ul class="more-list">
         {
-          work.more.map((item) => (
-            <li class="card reveal">
+          work.more.map((item, i) => (
+            <li class="card" data-reveal style={`--i: ${i % 3}`}>
               {item.shot && (
                 <img
                   class="card-image"
@@ -234,11 +234,21 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     border: 1px solid var(--border);
     border-radius: var(--radius-lg);
     background: var(--surface-raised);
-    transition: transform var(--dur-base) var(--ease-out);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      border-color var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  /* La captura se inclina hacia donde esta el puntero (lo mueve motion.ts). */
+  .shot {
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    will-change: transform;
   }
 
   .project:hover .shot {
-    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 0 60px var(--glow-soft);
   }
 
   .chrome {
@@ -300,6 +310,14 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     width: 100%;
     height: auto;
     border-bottom: 1px solid var(--border-soft);
+  }
+
+  .card-image {
+    transition: transform 600ms var(--ease-out);
+  }
+
+  .card:hover .card-image {
+    transform: scale(1.06);
   }
 
   .card-text {

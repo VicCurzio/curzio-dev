@@ -24,7 +24,7 @@ const whatsappHref =
 
 <section id="contacto" class="section" aria-labelledby="contact-title">
   <div class="page">
-    <div class="panel">
+    <div class="panel" data-reveal>
       <div class="intro">
         <p class="mono index">06 / contact</p>
         <h2 id="contact-title" class="title">{contact.title}</h2>
@@ -246,7 +246,6 @@ const whatsappHref =
     border: 1px solid var(--border);
     border-radius: var(--radius-xl);
     background:
-      radial-gradient(ellipse 50% 70% at 0% 0%, var(--glow-b), transparent 70%),
       radial-gradient(ellipse 45% 60% at 100% 100%, var(--glow-a), transparent 70%), var(--surface);
   }
 
@@ -257,6 +256,10 @@ const whatsappHref =
   }
 
   .index {
+    align-self: flex-start;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--accent-edge);
+    background: var(--accent-wash);
     color: var(--accent);
     text-transform: uppercase;
   }

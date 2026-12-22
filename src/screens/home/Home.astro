@@ -20,6 +20,9 @@
 import type { Locale } from "@/content";
 import { COPY } from "@/content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import Backdrop from "@/sections/backdrop/Backdrop.astro";
+import SheetTabs from "@/sections/sheet-tabs/SheetTabs.astro";
+import Ticker from "@/sections/ticker/Ticker.astro";
 import About from "@/sections/about/About.astro";
 import Contact from "@/sections/contact/Contact.astro";
 import Footer from "@/sections/footer/Footer.astro";
@@ -39,11 +42,13 @@ const copy = COPY[locale];
 ---
 
 <BaseLayout copy={copy}>
+  <Backdrop />
   <Header copy={copy} />
 
   <!-- El id lo pide el enlace de salto del layout, que manda aca. -->
   <main id="main">
     <Hero copy={copy} />
+    <Ticker copy={copy} />
     <Services copy={copy} />
     <Process copy={copy} />
     <Work copy={copy} />
@@ -53,4 +58,5 @@ const copy = COPY[locale];
   </main>
 
   <Footer copy={copy} />
+  <SheetTabs copy={copy} />
 </BaseLayout>

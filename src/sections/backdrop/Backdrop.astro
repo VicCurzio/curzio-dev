@@ -1,0 +1,135 @@
+---
+/**
+ * El fondo: una planilla que ocupa toda la ventana y queda quieta mientras el
+ * contenido pasa por encima. La celda bajo el puntero se enciende y deja una
+ * estela; cada tanto se enciende sola alguna otra.
+ *
+ * Es decoracion pura: fuera del arbol de accesibilidad y sin eventos propios.
+ */
+---
+
+<div class="backdrop" aria-hidden="true" data-backdrop>
+  <div class="cursor" data-cursor></div>
+</div>
+
+<script>
+  import { motionOn } from "@/shared/lib/motion";
+
+  const layer = document.querySelector<HTMLElement>("[data-backdrop]");
+  const cursor = layer?.querySelector<HTMLElement>("[data-cursor]");
+
+  if (layer && cursor) {
+    const size = () => {
+      const style = getComputedStyle(layer);
+      return {
+        w: parseFloat(style.getPropertyValue("--cell-w")) || 96,
+        h: parseFloat(style.getPropertyValue("--cell-h")) || 32,
+      };
+    };
+
+    // Una celda que se enciende y se apaga sola. Se borra al terminar.
+    const flash = (column: number, row: number, kind: "trail" | "spark") => {
+      const { w, h } = size();
+      const cell = document.createElement("span");
+      cell.className = `flash ${kind}`;
+      cell.style.transform = `translate(${column * w}px, ${row * h}px)`;
+      cell.addEventListener("animationend", () => cell.remove(), { once: true });
+      layer.append(cell);
+    };
+
+    let last = "";
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        if (!motionOn() || event.pointerType !== "mouse") return;
+        const { w, h } = size();
+        const column = Math.floor(event.clientX / w);
+        const row = Math.floor(event.clientY / h);
+        const key = `${column}:${row}`;
+        if (key === last) return;
+        last = key;
+        cursor.style.transform = `translate(${column * w}px, ${row * h}px)`;
+        cursor.dataset.on = "true";
+        flash(column, row, "trail");
+      },
+      { passive: true },
+    );
+
+    // Chispas al azar: la planilla "esta viva" aunque nadie mueva el mouse.
+    window.setInterval(() => {
+      if (!motionOn() || document.hidden) return;
+      const { w, h } = size();
+      const column = Math.floor(Math.random() * Math.ceil(window.innerWidth / w));
+      const row = Math.floor(Math.random() * Math.ceil(window.innerHeight / h));
+      flash(column, row, "spark");
+    }, 520);
+  }
+</script>
+
+<style>
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--cell-w) var(--cell-h);
+  }
+
+  .cursor,
+  .backdrop :global(.flash) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--cell-w);
+    height: var(--cell-h);
+  }
+
+  .cursor {
+    border: 2px solid var(--accent);
+    background: var(--accent-wash);
+    opacity: 0;
+    transition:
+      transform 90ms var(--ease-out),
+      opacity var(--dur-base) var(--ease-out);
+  }
+
+  .cursor[data-on="true"] {
+    opacity: 1;
+  }
+
+  .backdrop :global(.flash) {
+    background: var(--glow-a);
+    animation: fade 900ms linear both;
+  }
+
+  .backdrop :global(.flash.spark) {
+    background: var(--glow-soft);
+    border: 1px solid var(--accent-edge);
+    animation: spark 2200ms var(--ease-out) both;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes spark {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+</style>

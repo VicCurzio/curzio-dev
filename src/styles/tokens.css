@@ -16,13 +16,27 @@
   --text-muted: oklch(0.74 0.008 80);
   --text-dim: oklch(0.6 0.008 80); /* piso de contraste: 4.9:1 sobre --bg */
 
-  /* Lima acido: el unico color que grita, y por eso se usa poco. */
-  --accent: oklch(0.89 0.21 128);
-  --accent-hover: oklch(0.94 0.19 128);
-  --accent-ink: oklch(0.2 0.05 128); /* texto sobre el acento */
-  --accent-wash: oklch(0.89 0.21 128 / 0.08);
-  /* Segundo color: solo para luces de fondo, nunca para texto ni controles. */
-  --accent-2: oklch(0.62 0.24 300);
+  /* Verde planilla, encendido: el color de la celda seleccionada. */
+  --accent: oklch(0.84 0.22 148);
+  --accent-hover: oklch(0.91 0.2 148);
+  --accent-ink: oklch(0.18 0.05 148); /* texto sobre el acento */
+  --accent-wash: oklch(0.84 0.22 148 / 0.1);
+
+  /**
+   * La planilla dibujada de la portada. Es clara a proposito: es "el antes",
+   * y tiene que verse como un archivo de oficina metido en un sitio oscuro.
+   */
+  --sheet-bg: oklch(0.99 0.002 150);
+  --sheet-head: oklch(0.93 0.004 150);
+  --sheet-line: oklch(0.85 0.004 150);
+  --sheet-ink: oklch(0.25 0.01 150);
+  --sheet-dim: oklch(0.45 0.01 150);
+  --sheet-error: oklch(0.5 0.2 27);
+  --sheet-warn: oklch(0.93 0.14 100); /* celda pintada de amarillo */
+  --sheet-bad: oklch(0.86 0.1 25); /* celda pintada de rojo */
+  --sheet-note: oklch(0.9 0.07 220); /* celda pintada de celeste */
+  --sheet-title: oklch(0.42 0.12 152); /* barra de titulo del archivo */
+  --sheet-title-ink: oklch(0.99 0.002 150);
 
   /* Semanticos y fijos: no se usan por gusto */
   --state-live: oklch(0.74 0.13 150); /* en produccion */
@@ -41,9 +55,9 @@
   --state-building-edge: color-mix(in oklab, var(--state-building) 35%, transparent);
   --state-building-wash: color-mix(in oklab, var(--state-building) 12%, transparent);
   --accent-edge: color-mix(in oklab, var(--accent) 30%, transparent);
-  /* Luces de fondo: el acento y el segundo color, muy rebajados. */
+  /* Luz del acento: celdas que se encienden y resplandor de los paneles. */
   --glow-a: color-mix(in oklab, var(--accent) 22%, transparent);
-  --glow-b: color-mix(in oklab, var(--accent-2) 34%, transparent);
+  --glow-soft: color-mix(in oklab, var(--accent) 10%, transparent);
   /* Sombra dura, corrida y sin difuminar: lo que hace "tocable" a un boton. */
   --shadow-pop: 4px 4px 0 0 var(--text);
   --shadow-pop-lg: 6px 6px 0 0 var(--text);
@@ -127,6 +141,10 @@
    * y sale del minimo de la barra para que los dos no puedan separarse.
    */
   --header-bar-height: 68px;
+  /* Barra de pestanas fija abajo, y la celda de la grilla del fondo. */
+  --tabs-height: 44px;
+  --cell-w: 96px;
+  --cell-h: 32px;
   --header-height-base: calc(var(--header-bar-height) + var(--space-1));
 
   /* Motion -- ease-out siempre, nunca ease-in en UI */

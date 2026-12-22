@@ -13,6 +13,7 @@ html {
   scroll-behavior: smooth;
   /* El alto real lo publica el header; el valor de respaldo es su alto en escritorio. */
   scroll-padding-top: calc(var(--header-height, var(--header-height-base)) + var(--space-4));
+  scroll-padding-bottom: calc(var(--tabs-height) + var(--space-4));
 }
 
 body {
@@ -24,6 +25,8 @@ body {
   line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  /* Lugar para la barra de pestanas fija, que si no tapa el pie. */
+  padding-bottom: var(--tabs-height);
 }
 
 a {
@@ -141,18 +144,55 @@ svg {
 }
 
 /*
- * Entrada atada al scroll, sin JavaScript: el bloque sube mientras entra en
- * pantalla. Solo donde el navegador lo soporta y la persona no pidio menos
- * movimiento; en cualquier otro caso el bloque esta ahi, quieto y visible.
+ * Entradas al entrar en pantalla. El bloque arranca oculto SOLO si hay
+ * JavaScript (clase `js` en <html>) y el movimiento esta encendido: sin
+ * script o con las animaciones en pausa, todo esta visible desde el inicio.
+ * `--i` escalona a los hermanos. Ver `src/shared/lib/motion.ts`.
  */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
+html.js:not([data-motion="off"]) [data-reveal] {
+  opacity: 0;
+}
+
+html.js:not([data-motion="off"]) [data-reveal].in {
+  opacity: 1;
+  animation: rise var(--dur-slow) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* Variante: el bloque se descubre de izquierda a derecha, como un barrido. */
+@keyframes wipe {
+  from {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
   }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+html.js:not([data-motion="off"]) [data-reveal="wipe"].in {
+  animation-name: wipe;
+  animation-duration: 900ms;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Pausa pedida con el boton de la barra de abajo: lo mismo que pide el
+ * sistema con "menos movimiento", pero elegido en el sitio.
+ */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+  transition-duration: 1ms !important;
 }
 
 /* Mas suave, no cero. */

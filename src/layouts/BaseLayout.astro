@@ -60,6 +60,26 @@ const jsonLd = {
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content={SITE.themeColor} />
 
+    <!--
+      Antes del primer pintado: marca que hay JavaScript (sin esa clase nada
+      arranca oculto) y deja las animaciones en pausa si la persona lo pidio
+      al sistema o lo eligio aca en una visita anterior.
+    -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let saved = null;
+        try {
+          saved = localStorage.getItem("motion");
+        } catch {
+          // Sin almacenamiento se decide solo por la preferencia del sistema.
+        }
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (saved === "off" || (saved !== "on" && reduce)) root.dataset.motion = "off";
+      })();
+    </script>
+
     <title>{pageTitle}</title>
     <meta name="description" content={copy.meta.description} />
     {
@@ -101,6 +121,11 @@ const jsonLd = {
     <a class="skip-link" href="#main">{copy.nav.skip}</a>
     <div class="hairline" aria-hidden="true"></div>
     <slot />
+    <script>
+      import { initMotion } from "@/shared/lib/motion";
+
+      initMotion();
+    </script>
   </body>
 </html>
 

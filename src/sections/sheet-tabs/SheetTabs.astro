@@ -1,0 +1,210 @@
+---
+/**
+ * La barra de pestanas de una planilla, fija abajo: cada seccion es una hoja.
+ * Marca sola en que hoja esta la persona, y lleva el boton que pausa todas
+ * las animaciones del sitio (lo que se mueve sin fin tiene que poder frenarse).
+ */
+import type { Copy } from "@/content";
+import Icon from "@/shared/ui/Icon.astro";
+
+interface Props {
+  copy: Copy;
+}
+
+const { copy } = Astro.props;
+
+const tabs = [
+  { id: "servicios", label: copy.nav.services },
+  { id: "proceso", label: copy.nav.process },
+  { id: "trabajo", label: copy.nav.work },
+  { id: "sobre", label: copy.nav.about },
+  { id: "contacto", label: copy.nav.contact },
+];
+---
+
+<nav class="tabs" aria-label={copy.nav.tabsLabel} data-sheet-tabs>
+  <ul class="list">
+    {
+      tabs.map((tab) => (
+        <li>
+          <a class="tab" href={`#${tab.id}`} data-tab={tab.id}>
+            {tab.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <button class="motion" type="button" aria-pressed="false" data-motion-toggle>
+    <Icon name="pause" size={14} class="when-on" />
+    <Icon name="play" size={14} class="when-off" />
+    <span class="motion-label">{copy.nav.motionPause}</span>
+  </button>
+</nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-sheet-tabs]");
+
+  if (bar) {
+    const root = document.documentElement;
+    const toggle = bar.querySelector<HTMLButtonElement>("[data-motion-toggle]");
+
+    const sync = () => toggle?.setAttribute("aria-pressed", String(root.dataset.motion === "off"));
+    sync();
+    toggle?.addEventListener("click", () => {
+      const pause = root.dataset.motion !== "off";
+      if (pause) root.dataset.motion = "off";
+      else delete root.dataset.motion;
+      try {
+        localStorage.setItem("motion", pause ? "off" : "on");
+      } catch {
+        // Sin almacenamiento la eleccion vale solo para esta visita.
+      }
+      sync();
+    });
+
+    // La pestana activa es la de la seccion que cruza el medio de la pantalla.
+    const links = new Map<string, HTMLElement>();
+    for (const link of bar.querySelectorAll<HTMLElement>("[data-tab]")) {
+      links.set(link.dataset.tab ?? "", link);
+    }
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const link = links.get(entry.target.id);
+          if (!link) continue;
+          if (entry.isIntersecting) {
+            for (const other of links.values()) other.removeAttribute("aria-current");
+            link.setAttribute("aria-current", "location");
+            link.scrollIntoView({ block: "nearest", inline: "nearest" });
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        }
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+    for (const id of links.keys()) {
+      const section = document.getElementById(id);
+      if (section) watch.observe(section);
+    }
+  }
+</script>
+
+<style>
+  .tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: var(--space-2);
+    height: var(--tabs-height);
+    padding-inline: var(--space-2);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .list {
+    display: flex;
+    align-items: stretch;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    list-style: none;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    padding-inline: var(--space-4);
+    border-right: 1px solid var(--border-soft);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    white-space: nowrap;
+    transition:
+      color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out);
+  }
+
+  /* La linea de la hoja activa: crece desde el centro al cambiar de seccion. */
+  .tab::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .tab:hover {
+    color: var(--text);
+    background: var(--surface-raised);
+  }
+
+  .tab[aria-current] {
+    color: var(--accent);
+    background: var(--bg);
+  }
+
+  .tab[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .tab:focus-visible,
+  .motion:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .motion {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+    border: 0;
+    border-left: 1px solid var(--border-soft);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .motion:hover {
+    color: var(--text);
+  }
+
+  .motion[aria-pressed="true"] {
+    color: var(--accent);
+  }
+
+  .motion :global(.when-off),
+  .motion[aria-pressed="true"] :global(.when-on) {
+    display: none;
+  }
+
+  .motion[aria-pressed="true"] :global(.when-off) {
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    /* En telefono queda solo el icono; el nombre lo sigue leyendo el lector. */
+    .motion-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+</style>

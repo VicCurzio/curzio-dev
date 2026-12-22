@@ -15,7 +15,7 @@ const { index, title, sub, id } = Astro.props;
 
 <header class="header">
   <p class="mono index">{index}</p>
-  <h2 id={id} class="title">{title}</h2>
+  <h2 id={id} class="title" data-reveal="wipe">{title}</h2>
   {sub && <p class="sub">{sub}</p>}
 </header>
 
@@ -27,7 +27,12 @@ const { index, title, sub, id } = Astro.props;
     max-width: 60ch;
   }
 
+  /* El numero de seccion va en una "caja de nombre", como la celda activa. */
   .index {
+    align-self: flex-start;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--accent-edge);
+    background: var(--accent-wash);
     color: var(--accent);
     text-transform: uppercase;
   }

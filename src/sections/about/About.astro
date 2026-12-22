@@ -28,9 +28,11 @@ const about = copy.about;
 
       <dl class="stats">
         {
-          about.stats.map((stat) => (
-            <div class="stat reveal">
-              <dt class="value">{stat.value}</dt>
+          about.stats.map((stat, i) => (
+            <div class="stat" data-reveal style={`--i: ${i}`}>
+              <dt class="value" data-count>
+                {stat.value}
+              </dt>
               <dd class="label">{stat.label}</dd>
             </div>
           ))

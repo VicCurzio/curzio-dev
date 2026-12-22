@@ -19,15 +19,31 @@ const process = copy.process;
       sub={process.sub}
     />
 
+    <!--
+      Un diagrama de Gantt: cada etapa es una barra sobre seis semanas, y las
+      barras crecen cuando la seccion entra en pantalla.
+    -->
     <ol class="steps">
+      <li class="weeks" aria-hidden="true">
+        <span></span>
+        <span class="week-row">
+          {[1, 2, 3, 4, 5, 6].map((week) => <span class="mono week">{week}</span>)}
+        </span>
+      </li>
       {
         process.steps.map((step, i) => (
-          <li class="step reveal">
-            <span class="num">{String(i + 1).padStart(2, "0")}</span>
+          <li class="step" data-reveal style={`--i: ${i}`}>
             <div class="text">
-              <h3 class="name">{step.name}</h3>
-              <p class="mono time">{step.time}</p>
-              <p class="desc">{step.desc}</p>
+              <span class="num" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 class="name">{step.name}</h3>
+                <p class="desc">{step.desc}</p>
+              </div>
+            </div>
+            <div class="track">
+              <p class="mono bar">{step.time}</p>
             </div>
           </li>
         ))
@@ -48,37 +64,65 @@ const process = copy.process;
   }
 
   .steps {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: var(--space-8);
+    display: flex;
+    flex-direction: column;
     margin: 0;
     padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface);
+    overflow: hidden;
     list-style: none;
-    counter-reset: step;
+  }
+
+  .weeks,
+  .step {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .weeks {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface-raised);
+  }
+
+  .week-row,
+  .track {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-left: 1px solid var(--border);
+  }
+
+  .week {
+    padding: var(--space-2);
+    border-right: 1px solid var(--border-soft);
+    color: var(--text-dim);
+    text-align: center;
   }
 
   .step {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    padding-top: var(--space-4);
-    border-top: 2px solid var(--accent);
+    border-bottom: 1px solid var(--border);
   }
 
-  /* El numero es el dibujo de la seccion: grande y en la fuente de titulares. */
-  .num {
-    color: var(--accent);
-    font-family: var(--font-heading);
-    font-size: var(--text-2xl);
-    font-weight: var(--weight-bold);
-    line-height: 1;
-    letter-spacing: var(--tracking-lg);
+  .step:last-child {
+    border-bottom: 0;
   }
 
   .text {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+    gap: var(--space-4);
+    padding: var(--space-6);
+  }
+
+  /* El numero es el dibujo de la fila: grande y en la fuente de titulares. */
+  .num {
+    flex: none;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: var(--tracking-lg);
   }
 
   .name {
@@ -88,12 +132,81 @@ const process = copy.process;
     line-height: var(--leading-title);
   }
 
-  .time {
-    color: var(--state-building);
-  }
-
   .desc {
+    padding-top: var(--space-2);
     color: var(--text-muted);
     font-size: var(--text-sm);
+  }
+
+  /* Las lineas de las semanas siguen por detras de las barras. */
+  .track {
+    align-items: center;
+    background-image: linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size: calc(100% / 6) 100%;
+  }
+
+  .bar {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transform-origin: left center;
+  }
+
+  /* Cuando arranca y cuanto dura cada etapa, en semanas. */
+  .step:nth-child(2) .bar {
+    grid-column: 1 / 2;
+  }
+
+  .step:nth-child(3) .bar {
+    grid-column: 1 / 3;
+  }
+
+  .step:nth-child(4) .bar {
+    grid-column: 2 / 6;
+  }
+
+  .step:nth-child(5) .bar {
+    grid-column: 5 / 7;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  :global(html.js:not([data-motion="off"])) .step.in .bar {
+    animation: grow 1100ms var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 180ms + 250ms);
+  }
+
+  @media (max-width: 760px) {
+    .weeks {
+      display: none;
+    }
+
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Sin semanas no hay donde medir: la barra pasa a ser una etiqueta. */
+    .track {
+      display: block;
+      padding: 0 var(--space-6) var(--space-6);
+      border-left: 0;
+      background: none;
+    }
+
+    .bar {
+      display: inline-block;
+      max-width: 100%;
+      border-radius: var(--radius-sm);
+    }
   }
 </style>
