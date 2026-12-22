@@ -34,7 +34,7 @@ export const es: Copy = {
   },
   work: {
     title: "Hecho y funcionando",
-    sub: "Tres sistemas en producción, con usuarios y plata de verdad adentro.",
+    sub: "Dos sistemas en producción, con usuarios y plata de verdad adentro, y un tercero en desarrollo.",
     statusLabel: {
       live: "En producción",
       shipped: "Entregado",
@@ -80,11 +80,11 @@ export const es: Copy = {
         num: "03",
         name: "Dial Sport",
         year: "2026",
-        status: "live",
+        status: "building",
         blurb:
           "SaaS de venta de videos deportivos: cámaras en los complejos, el jugador compra su video o su highlight.",
         detail:
-          "Captura, procesamiento y entrega de video, checkout con Mercado Pago y almacenamiento de objetos. En producción.",
+          "Captura, procesamiento y entrega de video, checkout con Mercado Pago y almacenamiento de objetos.",
         stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
         shot: {
           src: "/projects/dial-sport.webp",
@@ -249,7 +249,7 @@ export const es: Copy = {
       "También diseño. No tercerizo la interfaz: si un sistema interno es horrible de usar, la gente vuelve al Excel. Ese es el punto.",
     ],
     stats: [
-      { value: "3", label: "Sistemas en producción" },
+      { value: "2", label: "Sistemas en producción" },
       { value: "+200", label: "Contratos en el sistema de Del Sud" },
       { value: "15", label: "Personas lo operan todos los días" },
       { value: "100%", label: "Del dato al deploy" },

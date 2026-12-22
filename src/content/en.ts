@@ -34,7 +34,7 @@ export const en: Copy = {
   },
   work: {
     title: "Shipped and running",
-    sub: "Three systems in production, with real users and real money inside.",
+    sub: "Two systems in production, with real users and real money inside, and a third in development.",
     statusLabel: {
       live: "In production",
       shipped: "Delivered",
@@ -80,11 +80,10 @@ export const en: Copy = {
         num: "03",
         name: "Dial Sport",
         year: "2026",
-        status: "live",
+        status: "building",
         blurb:
           "Sports video SaaS: cameras at the venues, players buy their own match video or highlight.",
-        detail:
-          "Video capture, processing and delivery, Mercado Pago checkout and object storage. Live in production.",
+        detail: "Video capture, processing and delivery, Mercado Pago checkout and object storage.",
         stack: ["Next.js", "Node", "PostgreSQL", "Cloudflare R2", "Mercado Pago"],
         shot: {
           src: "/projects/dial-sport.webp",
@@ -247,7 +246,7 @@ export const en: Copy = {
       "I design too. I don't outsource the interface: if an internal system is painful to use, people go back to the spreadsheet. That's the whole point.",
     ],
     stats: [
-      { value: "3", label: "Systems in production" },
+      { value: "2", label: "Systems in production" },
       { value: "200+", label: "Contracts in the Del Sud system" },
       { value: "15", label: "People run it every day" },
       { value: "100%", label: "Data model to deploy" },
