@@ -26,6 +26,8 @@ const words = hero.titleLead.split(" ");
 /** Como esta pintada la ultima columna de cada fila de la planilla. */
 const PAINT = ["warn", "note", "bad", "note", ""];
 const COLUMNS = ["A", "B", "C", "D"];
+/** Numeros de las filas vacias que siguen a los datos. */
+const EMPTY_ROWS = [0, 1, 2, 3].map((i) => demo.rows.length + 2 + i);
 ---
 
 <section class="hero">
@@ -125,6 +127,17 @@ const COLUMNS = ["A", "B", "C", "D"];
                       >
                         {value}
                       </span>
+                    ))}
+                  </>
+                ))
+              }
+              {
+                /* Filas vacias: una planilla sigue para abajo, y asi mide lo que el sistema. */
+                EMPTY_ROWS.map((row) => (
+                  <>
+                    <span class="cell head">{row}</span>
+                    {COLUMNS.map(() => (
+                      <span class="cell" />
                     ))}
                   </>
                 ))
@@ -500,10 +513,14 @@ const COLUMNS = ["A", "B", "C", "D"];
     perspective: 1200px;
   }
 
+  /*
+   * Los dos ocupan el mismo lugar y miden lo mismo: si uno fuera mas bajo, el
+   * epigrafe quedaria colgado lejos de el cada vez que le toca mostrarse.
+   */
   .sheet,
   .system {
     grid-area: 1 / 1;
-    align-self: start;
+    align-self: stretch;
     overflow: hidden;
     border-radius: var(--radius-lg);
     transition:
