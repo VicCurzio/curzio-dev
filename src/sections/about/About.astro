@@ -1,8 +1,5 @@
 ---
 import type { Copy } from "@/content";
-import { SITE } from "@/shared/config/site";
-import Button from "@/shared/ui/Button.astro";
-import Icon from "@/shared/ui/Icon.astro";
 import SectionHeader from "@/shared/ui/SectionHeader.astro";
 
 interface Props {
@@ -20,10 +17,6 @@ const about = copy.about;
     <div class="body">
       <div class="prose">
         {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-        <Button href={SITE.cvPath} variant="secondary" class="cv" download>
-          <Icon name="download" size={18} />
-          {about.ctaCv}
-        </Button>
       </div>
 
       <dl class="stats">
@@ -66,11 +59,6 @@ const about = copy.about;
     gap: var(--space-4);
     max-width: 62ch;
     color: var(--text-muted);
-  }
-
-  .prose :global(.cv) {
-    align-self: flex-start;
-    margin-top: var(--space-2);
   }
 
   .stats {

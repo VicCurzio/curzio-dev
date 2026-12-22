@@ -26,7 +26,6 @@ export const SITE = {
    * primer envio dispara un mail de activacion que hay que aceptar una vez.
    */
   contactEndpoint: "https://formsubmit.co/ajax/victor.curzio@hotmail.com",
-  cvPath: "/CV_Victor_Curzio.pdf",
   ogImage: "/og.png",
   themeColor: "#110e0b",
   locationRegion: "AR",

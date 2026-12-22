@@ -295,7 +295,6 @@ export const en: Copy = {
       { value: "15", label: "People run it every day" },
       { value: "100%", label: "Data model to deploy" },
     ],
-    ctaCv: "Download CV",
   },
   contact: {
     title: "Tell me what you need built.",

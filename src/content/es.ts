@@ -286,7 +286,6 @@ export const es: Copy = {
       { value: "15", label: "Personas lo operan todos los días" },
       { value: "100%", label: "Del dato al deploy" },
     ],
-    ctaCv: "Descargar CV",
   },
   contact: {
     title: "Contame qué necesitás construir.",

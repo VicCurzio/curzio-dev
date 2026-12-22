@@ -36,8 +36,9 @@ const READY = "OG_FONTS_READY";
 // Una por familia de las que usa la imagen.
 const FONTS = [
   "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff",
-  "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff",
-  "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff",
+  "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff",
+  "@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff",
+  "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff",
 ];
 
 const fromRoot = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
@@ -166,17 +167,116 @@ const fact = (key) => {
   return match[1].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 };
 
+/**
+ * El dibujo es la idea del sitio en una imagen: una planilla oscura, la barra
+ * de formulas con el dominio, el nombre como celda seleccionada y, al costado,
+ * el archivo de Excel desordenado del que el sitio habla.
+ */
+const CELL_W = 96;
+const CELL_H = 42;
+
+const grid = () => {
+  const lines = [];
+  for (let x = CELL_W; x < WIDTH; x += CELL_W) {
+    lines.push(`<rect x="${x}" y="0" width="1" height="${HEIGHT}" />`);
+  }
+  for (let y = CELL_H; y < HEIGHT; y += CELL_H) {
+    lines.push(`<rect x="0" y="${y}" width="${WIDTH}" height="1" />`);
+  }
+  return `<g fill="${token("border")}" opacity="0.55">${lines.join("")}</g>`;
+};
+
+/** Celdas del fondo que quedan encendidas, en columna y fila. */
+const SPARKS = [
+  [9, 1],
+  [11, 3],
+  [1, 12],
+  [4, 13],
+  [10, 12],
+  [7, 11],
+];
+
+const sparks = () =>
+  SPARKS.map(
+    ([column, row]) =>
+      `<rect x="${column * CELL_W}" y="${row * CELL_H}" width="${CELL_W}" height="${CELL_H}" fill="${token("accent")}" opacity="0.14" />`,
+  ).join("");
+
+/** La planilla clara del costado: cinco filas, con sus celdas pintadas. */
+const sheet = (x, y) => {
+  const columns = [34, 118, 84];
+  const rowHeight = 40;
+  const width = columns.reduce((sum, column) => sum + column, 0);
+  const rows = [
+    ["", ""],
+    ["#REF!", "warn"],
+    ["", "note"],
+    ["", "bad"],
+    ["#VALUE!", ""],
+  ];
+  const body = rows
+    .map(([error, paint], r) => {
+      const top = y + 36 + r * rowHeight;
+      const parts = [
+        `<rect x="${x}" y="${top}" width="${columns[0]}" height="${rowHeight}" fill="${token("sheet-head")}" />`,
+        `<text x="${x + columns[0] / 2}" y="${top + 26}" text-anchor="middle" fill="${token("sheet-dim")}" font-family="IBM Plex Mono" font-size="15">${r + 1}</text>`,
+      ];
+      if (paint) {
+        parts.push(
+          `<rect x="${x + columns[0] + columns[1]}" y="${top}" width="${columns[2]}" height="${rowHeight}" fill="${token(`sheet-${paint}`)}" />`,
+        );
+      }
+      if (error) {
+        parts.push(
+          `<text x="${x + columns[0] + 10}" y="${top + 26}" fill="${token("sheet-error")}" font-family="IBM Plex Mono" font-weight="500" font-size="17">${error}</text>`,
+        );
+      }
+      parts.push(
+        `<rect x="${x}" y="${top + rowHeight - 1}" width="${width}" height="1" fill="${token("sheet-line")}" />`,
+      );
+      return parts.join("");
+    })
+    .join("");
+  const height = 36 + rows.length * rowHeight;
+  return `<g transform="rotate(4 ${x + width / 2} ${y + height / 2})">
+    <rect x="${x + 8}" y="${y + 8}" width="${width}" height="${height}" fill="${token("text")}" />
+    <rect x="${x}" y="${y}" width="${width}" height="${height}" fill="${token("sheet-bg")}" />
+    <rect x="${x}" y="${y}" width="${width}" height="36" fill="${token("sheet-title")}" />
+    ${body}
+    <rect x="${x + columns[0]}" y="${y + 36}" width="1" height="${height - 36}" fill="${token("sheet-line")}" />
+    <rect x="${x + columns[0] + columns[1]}" y="${y + 36}" width="1" height="${height - 36}" fill="${token("sheet-line")}" />
+  </g>`;
+};
+
 /** El SVG entero. La familia del nombre es parametro para la prueba de abajo. */
-const draw = (
-  nameFont,
-) => `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
+const draw = (nameFont) => {
+  const box = { x: MARGIN, y: 210, width: 716, height: 252 };
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${token("bg")}" />
-  <rect x="${MARGIN}" y="${MARGIN}" width="48" height="4" fill="${token("accent")}" />
-  <text x="${MARGIN}" y="136" fill="${token("accent")}" font-family="IBM Plex Mono" font-size="28" letter-spacing="2">${fact("domain")}</text>
-  <text x="${MARGIN}" y="372" fill="${token("text")}" font-family="${nameFont}" font-size="112">${fact("name")}</text>
-  <text x="${MARGIN}" y="444" fill="${token("text-muted")}" font-family="IBM Plex Sans" font-size="40">${fact("role")}</text>
-  <rect x="${MARGIN}" y="${HEIGHT - MARGIN}" width="${WIDTH - MARGIN * 2}" height="1" fill="${token("border")}" />
+  ${grid()}
+  ${sparks()}
+
+  <rect x="${MARGIN}" y="72" width="${WIDTH - MARGIN * 2}" height="64" rx="8" fill="${token("surface")}" stroke="${token("border")}" />
+  <rect x="${MARGIN + 84}" y="72" width="1" height="64" fill="${token("border")}" />
+  <rect x="${MARGIN + 160}" y="72" width="1" height="64" fill="${token("border")}" />
+  <text x="${MARGIN + 42}" y="113" text-anchor="middle" fill="${token("text-muted")}" font-family="IBM Plex Mono" font-size="22">A1</text>
+  <text x="${MARGIN + 122}" y="115" text-anchor="middle" fill="${token("accent")}" font-family="Instrument Serif" font-style="italic" font-size="32">fx</text>
+  <text x="${MARGIN + 188}" y="113" fill="${token("text")}" font-family="IBM Plex Mono" font-size="24">=${fact("domain")}</text>
+
+  <rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="${token("accent")}" opacity="0.1" />
+  <rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="none" stroke="${token("accent")}" stroke-width="5" />
+  <rect x="${box.x + box.width - 13}" y="${box.y + box.height - 13}" width="26" height="26" fill="${token("accent")}" stroke="${token("bg")}" stroke-width="5" />
+  <text x="${box.x + 36}" y="${box.y + 116}" fill="${token("text")}" font-family="${nameFont}" font-weight="600" font-size="84" letter-spacing="-3">${fact("name")}</text>
+  <text x="${box.x + 36}" y="${box.y + 204}" fill="${token("accent")}" font-family="Instrument Serif" font-style="italic" font-size="76">${fact("role")}</text>
+
+  ${sheet(892, 228)}
+
+  <rect x="0" y="${HEIGHT - 54}" width="${WIDTH}" height="54" fill="${token("surface")}" />
+  <rect x="0" y="${HEIGHT - 54}" width="${WIDTH}" height="1" fill="${token("border")}" />
+  <rect x="${MARGIN}" y="${HEIGHT - 54}" width="190" height="4" fill="${token("accent")}" />
+  <text x="${MARGIN + 95}" y="${HEIGHT - 20}" text-anchor="middle" fill="${token("accent")}" font-family="IBM Plex Mono" font-size="20" letter-spacing="1">${fact("domain")}</text>
 </svg>`;
+};
 
 const render = (nameFont) =>
   sharp(Buffer.from(draw(nameFont)))
@@ -186,7 +286,7 @@ const render = (nameFont) =>
 // Si el motor no encuentra una fuente no avisa: dibuja con otra. Cuando no
 // encuentra ninguna de las del sitio, dos familias distintas le dan la misma
 // imagen. Se le piden dos y tienen que salir distintas.
-const image = await render("Instrument Serif");
+const image = await render("IBM Plex Sans");
 const other = await render("IBM Plex Mono");
 if (image.equals(other)) {
   throw new Error("El motor no encontro las fuentes del sitio: la imagen saldria con otra.");

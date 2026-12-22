@@ -152,7 +152,6 @@ export interface Copy {
     title: string;
     paragraphs: string[];
     stats: Stat[];
-    ctaCv: string;
   };
   contact: {
     title: string;
