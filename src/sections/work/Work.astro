@@ -25,7 +25,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     <ol class="list">
       {
         work.projects.map((project) => (
-          <li class="project">
+          <li class="project reveal">
             <div class="head">
               <span class="mono num">{project.num}</span>
               <h3 class="name">{project.name}</h3>
@@ -55,6 +55,11 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
 
               {project.shot && (
                 <figure class="shot">
+                  <div class="chrome" aria-hidden="true">
+                    <span class="chrome-dot" />
+                    <span class="chrome-dot" />
+                    <span class="chrome-dot" />
+                  </div>
                   <img
                     class="shot-image"
                     src={project.shot.src}
@@ -77,7 +82,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
       <ul class="more-list">
         {
           work.more.map((item) => (
-            <li class="card">
+            <li class="card reveal">
               {item.shot && (
                 <img
                   class="card-image"
@@ -123,7 +128,7 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
   .list {
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-6);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -133,8 +138,15 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     display: flex;
     flex-direction: column;
     gap: var(--space-6);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--border-soft);
+    padding: clamp(var(--space-6), 4vw, var(--space-12));
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    transition: border-color var(--dur-base) var(--ease-out);
+  }
+
+  .project:hover {
+    border-color: var(--accent-edge);
   }
 
   .head {
@@ -149,8 +161,10 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
   }
 
   .name {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
+    line-height: var(--leading-title);
     letter-spacing: var(--tracking-md);
   }
 
@@ -167,6 +181,14 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
   /* Dos columnas solo si hay captura: sin ella el texto no deja un hueco. */
   .body.with-shot {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    align-items: center;
+  }
+
+  /* Los casos pares llevan la captura a la izquierda: rompe la columna. */
+  @media (min-width: 760px) {
+    .project:nth-child(even) .shot {
+      order: -1;
+    }
   }
 
   .visit {
@@ -205,8 +227,32 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     list-style: none;
   }
 
+  /* Marco de navegador: dice "esto es una pantalla real" sin escribirlo. */
   .shot {
     margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--surface-raised);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .project:hover .shot {
+    transform: translateY(-4px);
+  }
+
+  .chrome {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chrome-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border-control);
   }
 
   .more {
@@ -214,12 +260,12 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     flex-direction: column;
     gap: var(--space-6);
     padding-top: var(--space-6);
-    border-top: 1px solid var(--border-soft);
   }
 
   .more-title {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-bold);
     letter-spacing: var(--tracking-md);
   }
 
@@ -237,8 +283,16 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     background: var(--surface);
+    transition:
+      border-color var(--dur-base) var(--ease-out),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  .card:hover {
+    border-color: var(--accent-edge);
+    transform: translateY(-4px);
   }
 
   .card-image {
@@ -260,8 +314,10 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
   }
 
   .card-name {
+    font-family: var(--font-heading);
     font-size: var(--text-md);
     font-weight: var(--weight-semibold);
+    line-height: var(--leading-title);
   }
 
   .card-blurb {
@@ -283,7 +339,5 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
   }
 </style>

@@ -46,6 +46,7 @@ const extra = href ? { href, ...(download ? { download: "" } : {}) } : { type };
       transform var(--dur-fast) var(--ease-out),
       filter var(--dur-fast) var(--ease-out),
       background var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
       border-color var(--dur-fast) var(--ease-out);
   }
 
@@ -62,12 +63,18 @@ const extra = href ? { href, ...(download ? { download: "" } : {}) } : { type };
   .variant-primary {
     background: var(--accent);
     color: var(--accent-ink);
+    box-shadow: var(--shadow-pop);
   }
 
   .variant-primary:hover:not(:disabled) {
-    filter: brightness(1.1);
     color: var(--accent-ink);
-    transform: translateY(-1px);
+    box-shadow: var(--shadow-pop-lg);
+    transform: translate(-2px, -2px);
+  }
+
+  .variant-primary:active:not(:disabled) {
+    box-shadow: none;
+    transform: translate(4px, 4px);
   }
 
   .variant-secondary {

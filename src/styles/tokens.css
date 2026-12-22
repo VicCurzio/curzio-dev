@@ -16,10 +16,13 @@
   --text-muted: oklch(0.74 0.008 80);
   --text-dim: oklch(0.6 0.008 80); /* piso de contraste: 4.9:1 sobre --bg */
 
-  --accent: oklch(0.74 0.13 150);
-  --accent-hover: oklch(0.84 0.13 150);
-  --accent-ink: oklch(0.18 0.03 150); /* texto sobre el acento */
-  --accent-wash: oklch(0.74 0.13 150 / 0.08);
+  /* Lima acido: el unico color que grita, y por eso se usa poco. */
+  --accent: oklch(0.89 0.21 128);
+  --accent-hover: oklch(0.94 0.19 128);
+  --accent-ink: oklch(0.2 0.05 128); /* texto sobre el acento */
+  --accent-wash: oklch(0.89 0.21 128 / 0.08);
+  /* Segundo color: solo para luces de fondo, nunca para texto ni controles. */
+  --accent-2: oklch(0.62 0.24 300);
 
   /* Semanticos y fijos: no se usan por gusto */
   --state-live: oklch(0.74 0.13 150); /* en produccion */
@@ -38,11 +41,18 @@
   --state-building-edge: color-mix(in oklab, var(--state-building) 35%, transparent);
   --state-building-wash: color-mix(in oklab, var(--state-building) 12%, transparent);
   --accent-edge: color-mix(in oklab, var(--accent) 30%, transparent);
+  /* Luces de fondo: el acento y el segundo color, muy rebajados. */
+  --glow-a: color-mix(in oklab, var(--accent) 22%, transparent);
+  --glow-b: color-mix(in oklab, var(--accent-2) 34%, transparent);
+  /* Sombra dura, corrida y sin difuminar: lo que hace "tocable" a un boton. */
+  --shadow-pop: 4px 4px 0 0 var(--text);
+  --shadow-pop-lg: 6px 6px 0 0 var(--text);
   /* Linea de la grilla del hero y fondo translucido de la barra fija */
   --grid-line: color-mix(in oklab, var(--border) 50%, transparent);
   --header-bg: color-mix(in oklab, var(--bg) 82%, transparent);
 
-  /* Tipografia -- una familia de texto, una de datos tecnicos, una de acento */
+  /* Tipografia -- titulares, texto, datos tecnicos y acento */
+  --font-heading: "Bricolage Grotesque Variable", "IBM Plex Sans", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
   --font-display: "Instrument Serif", Georgia, serif;
@@ -55,12 +65,14 @@
   --text-lg: 1.5rem; /* 24 */
   --text-xl: 2rem; /* 32 */
   --text-2xl: 3rem; /* 48 */
-  --text-3xl: clamp(2.875rem, 7vw, 4.5rem); /* 46 -> 72 */
+  --text-3xl: clamp(3rem, 12vw, 7.5rem); /* 48 -> 120: el titular llena la pantalla */
+  --text-title: clamp(2rem, 5vw, 3.5rem); /* 32 -> 56: titulo de seccion */
 
   /* Pesos -- tres, y ninguno mas. Bold es jerarquia: si todo es bold, nada lo es */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
+  --weight-bold: 700; /* solo titulares en la fuente de titulares */
 
   /**
    * Tracking. Cuanto mas grande el texto, mas se cierra: de `sm` a `xl` el
@@ -74,7 +86,7 @@
   --tracking-wide: 0.04em; /* etiquetas en mono */
 
   /* Leading -- cuanto mas grande el texto, mas junta la linea */
-  --leading-hero: 0.98;
+  --leading-hero: 0.92;
   --leading-title: 1.1;
   --leading-body: 1.6;
   --leading-prose: 1.62; /* texto largo: parrafos del hero */
@@ -94,6 +106,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-xl: 24px; /* mosaicos y paneles grandes */
   --radius-full: 999px;
 
   /* Layout */

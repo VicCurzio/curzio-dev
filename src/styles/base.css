@@ -140,6 +140,21 @@ svg {
   animation: rise var(--dur-slow) var(--ease-out) both;
 }
 
+/*
+ * Entrada atada al scroll, sin JavaScript: el bloque sube mientras entra en
+ * pantalla. Solo donde el navegador lo soporta y la persona no pidio menos
+ * movimiento; en cualquier otro caso el bloque esta ahi, quieto y visible.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
 /* Mas suave, no cero. */
 @media (prefers-reduced-motion: reduce) {
   html {

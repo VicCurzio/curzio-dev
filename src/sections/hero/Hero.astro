@@ -16,6 +16,7 @@ const whatsappHref =
 ---
 
 <section class="hero">
+  <div class="glow" aria-hidden="true"></div>
   <div class="grid-wash" aria-hidden="true"></div>
 
   <div class="page inner rise">
@@ -64,7 +65,18 @@ const whatsappHref =
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(64px, 9vw, 96px);
+    padding-block: clamp(64px, 9vw, 112px);
+    overflow: hidden;
+  }
+
+  /* Dos luces de color detras del titular: es lo que saca al sitio del gris. */
+  .glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 45% 55% at 85% 10%, var(--glow-b), transparent 70%),
+      radial-gradient(ellipse 32% 38% at 0% 58%, var(--glow-a), transparent 70%);
   }
 
   .grid-wash {
@@ -108,14 +120,18 @@ const whatsappHref =
   }
 
   .title {
-    max-width: 20ch;
+    max-width: 14ch;
+    font-family: var(--font-heading);
     font-size: var(--text-3xl);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-bold);
     line-height: var(--leading-hero);
     letter-spacing: var(--tracking-xl);
   }
 
+  /* El remate va entero en su renglon: partido en dos pierde el golpe. */
   .accent {
+    display: block;
+    white-space: nowrap;
     font-family: var(--font-display);
     font-style: italic;
     font-weight: var(--weight-regular);
@@ -126,7 +142,7 @@ const whatsappHref =
   .sub {
     max-width: 52ch;
     color: var(--text-muted);
-    font-size: var(--text-md);
+    font-size: clamp(var(--text-md), 1.6vw, 1.375rem);
     line-height: var(--leading-prose);
   }
 

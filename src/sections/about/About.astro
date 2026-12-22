@@ -29,7 +29,7 @@ const about = copy.about;
       <dl class="stats">
         {
           about.stats.map((stat) => (
-            <div class="stat">
+            <div class="stat reveal">
               <dt class="value">{stat.value}</dt>
               <dd class="label">{stat.label}</dd>
             </div>
@@ -73,7 +73,7 @@ const about = copy.about;
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-4);
     margin: 0;
   }
@@ -82,22 +82,36 @@ const about = copy.about;
     display: flex;
     flex-direction: column;
     gap: var(--space-1);
-    padding: var(--space-4);
+    padding: var(--space-6);
     border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-xl);
     background: var(--surface);
   }
 
+  /* El primero va en el acento: un solo mosaico de color por grupo. */
+  .stat:first-child {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .stat:first-child .value,
+  .stat:first-child .label {
+    color: var(--accent-ink);
+  }
+
   .value {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
+    line-height: 1;
+    letter-spacing: var(--tracking-lg);
     font-variant-numeric: tabular-nums;
     color: var(--accent);
   }
 
   .label {
     margin: 0;
-    color: var(--text-dim);
-    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
   }
 </style>
