@@ -3,8 +3,8 @@
  * Cinta que pasa: lo que se construye, en letra gigante y sin parar.
  *
  * Es decorativa (el mismo contenido esta escrito en Servicios), asi que va
- * fuera del arbol de accesibilidad. Se frena al pasarle el puntero por encima
- * y con el boton de pausa de la barra de abajo.
+ * fuera del arbol de accesibilidad. No se frena al tocarla: la unica pausa
+ * es el boton de la barra de abajo, que frena todo el sitio.
  */
 import type { Copy } from "@/content";
 
@@ -47,10 +47,6 @@ const words = copy.services.items.map((service) => service.name);
     animation: slide 38s linear infinite;
   }
 
-  .ticker:hover .track {
-    animation-play-state: paused;
-  }
-
   .run {
     display: flex;
     flex: none;
@@ -72,10 +68,13 @@ const words = copy.services.items.map((service) => service.name);
     white-space: nowrap;
   }
 
-  /* Una si y una no van solo con el contorno: el ojo no se acostumbra. */
+  /*
+   * Una si y una no van en el acento: el ojo no se acostumbra. Rellena y no
+   * en contorno, porque el contorno de esta fuente muestra las uniones de
+   * los trazos por dentro de cada letra.
+   */
   .hollow {
-    color: transparent;
-    -webkit-text-stroke: 1px var(--accent);
+    color: var(--accent);
   }
 
   .mark {
