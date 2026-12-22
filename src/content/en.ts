@@ -152,7 +152,7 @@ export const en: Copy = {
       },
       {
         name: "Cicaré",
-        role: "Freelance",
+        role: "Freelance · In production",
         blurb:
           "Technical documentation portal for helicopters: permissions over sensitive data, hierarchical content and approval flows.",
         shot: {
@@ -290,7 +290,7 @@ export const en: Copy = {
       "I design too. I don't outsource the interface: if an internal system is painful to use, people go back to the spreadsheet. That's the whole point.",
     ],
     stats: [
-      { value: "6", label: "Systems in production, own and team-built" },
+      { value: "7", label: "Systems in production, own and team-built" },
       { value: "200+", label: "Contracts in the Del Sud system" },
       { value: "15", label: "People run it every day" },
       { value: "100%", label: "Data model to deploy" },

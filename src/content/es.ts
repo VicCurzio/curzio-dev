@@ -142,7 +142,7 @@ export const es: Copy = {
       },
       {
         name: "Cicaré",
-        role: "Freelance",
+        role: "Freelance · En producción",
         blurb:
           "Portal de documentación técnica de helicópteros: permisos sobre datos sensibles, contenidos jerárquicos y flujos de aprobación.",
         shot: {
@@ -281,7 +281,7 @@ export const es: Copy = {
       "También diseño. No tercerizo la interfaz: si un sistema interno es horrible de usar, la gente vuelve al Excel. Ese es el punto.",
     ],
     stats: [
-      { value: "6", label: "Sistemas en producción, propios y en equipo" },
+      { value: "7", label: "Sistemas en producción, propios y en equipo" },
       { value: "+200", label: "Contratos en el sistema de Del Sud" },
       { value: "15", label: "Personas lo operan todos los días" },
       { value: "100%", label: "Del dato al deploy" },
