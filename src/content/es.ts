@@ -75,35 +75,35 @@ export const es: Copy = {
     projects: [
       {
         num: "01",
-        name: "Dovvy",
+        name: "Dovvy.",
         year: "2026",
         status: "live",
         url: "https://dovvy.app",
         blurb:
-          "Red profesional B2B de talento creativo, hecha para 2winGs International Group LLC: perfil con reputación medible, retos, niveles y oportunidades.",
+          "Red profesional B2B de talento creativo: perfil con reputación medible, retos, niveles y oportunidades.",
         detail:
           "Diseñé la arquitectura y lo construí como desarrollador y líder técnico: el panel del talento, el espacio de las empresas, el back office del equipo y las suscripciones con Stripe. En producción en dovvy.app.",
         stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "React", "Cloudflare", "Stripe"],
         shot: {
           src: "/projects/dovvy.webp",
-          alt: "Portada de Dovvy: menos currículum, más pruebas",
+          alt: "Portada de Dovvy.: menos currículum, más pruebas",
           width: 960,
           height: 600,
         },
       },
       {
         num: "02",
-        name: "Desarrollos Del Sud",
-        year: "Ene — Ago 2026",
-        status: "shipped",
+        name: "Cicaré",
+        year: "2025 — 2026",
+        status: "live",
         blurb:
-          "Venta de lotes en cuotas para Grupo DELSUD: CRM, gestión de cobranza y web institucional.",
+          "Portal de documentación técnica de helicópteros: información confidencial con permisos por usuario, contenidos jerárquicos y flujos de aprobación.",
         detail:
-          "Cinco repositorios. Entré en las primeras semanas, lo llevé a producción y se entregó en agosto de 2026. Hoy lo operan 15 personas sobre más de 200 contratos.",
-        stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
+          "Lo desarrollé de punta a punta como freelance: autenticación y permisos, búsqueda con filtros, aprobaciones administrativas y avisos automáticos. Con el mismo cliente sigue un segundo sistema, de stock de partes para la planta.",
+        stack: ["Next.js", "PostgreSQL", "Drizzle"],
         shot: {
-          src: "/projects/desarrollos-del-sud.webp",
-          alt: "Pantalla de ingreso del sistema de Desarrollos Del Sud",
+          src: "/projects/cicare.webp",
+          alt: "Pantalla de ingreso del portal de Cicaré",
           width: 960,
           height: 600,
         },
@@ -141,13 +141,13 @@ export const es: Copy = {
         },
       },
       {
-        name: "Cicaré",
-        role: "Freelance · En producción",
+        name: "Desarrollos Del Sud",
+        role: "En equipo · Grupo DELSUD",
         blurb:
-          "Portal de documentación técnica de helicópteros: permisos sobre datos sensibles, contenidos jerárquicos y flujos de aprobación.",
+          "Venta de lotes en cuotas: CRM, gestión de cobranza y web institucional. Hoy lo operan 15 personas sobre más de 200 contratos.",
         shot: {
-          src: "/projects/cicare.webp",
-          alt: "Pantalla de ingreso del portal de Cicaré",
+          src: "/projects/desarrollos-del-sud.webp",
+          alt: "Pantalla de ingreso del sistema de Desarrollos Del Sud",
           width: 960,
           height: 600,
         },

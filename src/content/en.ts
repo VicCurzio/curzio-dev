@@ -85,35 +85,35 @@ export const en: Copy = {
     projects: [
       {
         num: "01",
-        name: "Dovvy",
+        name: "Dovvy.",
         year: "2026",
         status: "live",
         url: "https://dovvy.app",
         blurb:
-          "B2B professional network for creative talent, built for 2winGs International Group LLC: a profile with measurable reputation, challenges, levels and opportunities.",
+          "B2B professional network for creative talent: a profile with measurable reputation, challenges, levels and opportunities.",
         detail:
           "I designed the architecture and built it as developer and tech lead: the talent panel, the company workspace, the team back office and Stripe subscriptions. Live at dovvy.app.",
         stack: ["NestJS", "PostgreSQL", "Drizzle", "Redis", "React", "Cloudflare", "Stripe"],
         shot: {
           src: "/projects/dovvy.webp",
-          alt: "Dovvy home page: less résumé, more proof",
+          alt: "Dovvy. home page: less résumé, more proof",
           width: 960,
           height: 600,
         },
       },
       {
         num: "02",
-        name: "Desarrollos Del Sud",
-        year: "Jan — Aug 2026",
-        status: "shipped",
+        name: "Cicaré",
+        year: "2025 — 2026",
+        status: "live",
         blurb:
-          "Land sales in instalments for Grupo DELSUD: CRM, collections management and institutional site.",
+          "Technical documentation portal for helicopters: confidential information with per-user permissions, hierarchical content and approval flows.",
         detail:
-          "Five repositories. I joined in the first weeks, took it to production and shipped it in August 2026. Today 15 people run it, over more than 200 contracts.",
-        stack: ["React", "Node", "MySQL", "Amazon S3", "5 repos"],
+          "I built it end to end as a freelancer: authentication and permissions, search with filters, admin approvals and automatic notifications. A second system for the same client follows: parts stock for the plant.",
+        stack: ["Next.js", "PostgreSQL", "Drizzle"],
         shot: {
-          src: "/projects/desarrollos-del-sud.webp",
-          alt: "Sign-in screen of the Desarrollos Del Sud system",
+          src: "/projects/cicare.webp",
+          alt: "Sign-in screen of the Cicaré portal",
           width: 960,
           height: 600,
         },
@@ -151,13 +151,13 @@ export const en: Copy = {
         },
       },
       {
-        name: "Cicaré",
-        role: "Freelance · In production",
+        name: "Desarrollos Del Sud",
+        role: "In a team · Grupo DELSUD",
         blurb:
-          "Technical documentation portal for helicopters: permissions over sensitive data, hierarchical content and approval flows.",
+          "Land sales in instalments: CRM, collections management and institutional site. Today 15 people run it, over more than 200 contracts.",
         shot: {
-          src: "/projects/cicare.webp",
-          alt: "Sign-in screen of the Cicaré portal",
+          src: "/projects/desarrollos-del-sud.webp",
+          alt: "Sign-in screen of the Desarrollos Del Sud system",
           width: 960,
           height: 600,
         },
