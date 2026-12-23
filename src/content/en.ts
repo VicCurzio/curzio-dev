@@ -79,6 +79,7 @@ export const en: Copy = {
     statusLabel: {
       live: "In production",
       shipped: "Delivered",
+      ready: "Finished product",
       building: "In development",
     },
     visit: "Visit the site",
@@ -105,7 +106,7 @@ export const en: Copy = {
         num: "02",
         name: "Cicaré",
         year: "2025 — 2026",
-        status: "live",
+        status: "ready",
         blurb:
           "Technical documentation portal for helicopters: confidential information with per-user permissions, hierarchical content and approval flows.",
         detail:
@@ -290,7 +291,7 @@ export const en: Copy = {
       "I design too. I don't outsource the interface: if an internal system is painful to use, people go back to the spreadsheet. That's the whole point.",
     ],
     stats: [
-      { value: "7", label: "Systems in production, own and team-built" },
+      { value: "6", label: "Systems in production, own and team-built" },
       { value: "9", label: "Projects to see on this site" },
       { value: "3+", label: "Years since my first developer job" },
       { value: "100%", label: "Data model to deploy" },

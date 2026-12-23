@@ -7,7 +7,12 @@
  */
 
 /** Estado de un caso. Semantico y fijo: define el color del chip. */
-export type ProjectStatus = "live" | "shipped" | "building";
+export type ProjectStatus =
+  | "live"
+  | "shipped"
+  /** Terminado, pero todavia sin correr en un servidor. */
+  | "ready"
+  | "building";
 
 export interface Project {
   /** Numero de orden mostrado, "01".."NN". */
@@ -51,7 +56,7 @@ export interface Demo {
   rows: string[][];
   title: string;
   kpis: Stat[];
-  items: { name: string; detail: string; status: string; tone: ProjectStatus }[];
+  items: { name: string; detail: string; status: string; tone: Exclude<ProjectStatus, "ready"> }[];
   action: string;
 }
 

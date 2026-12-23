@@ -69,6 +69,7 @@ export const es: Copy = {
     statusLabel: {
       live: "En producción",
       shipped: "Entregado",
+      ready: "Producto terminado",
       building: "En desarrollo",
     },
     visit: "Ver el sitio",
@@ -95,7 +96,7 @@ export const es: Copy = {
         num: "02",
         name: "Cicaré",
         year: "2025 — 2026",
-        status: "live",
+        status: "ready",
         blurb:
           "Portal de documentación técnica de helicópteros: información confidencial con permisos por usuario, contenidos jerárquicos y flujos de aprobación.",
         detail:
@@ -281,7 +282,7 @@ export const es: Copy = {
       "También diseño. No tercerizo la interfaz: si un sistema interno es horrible de usar, la gente vuelve al Excel. Ese es el punto.",
     ],
     stats: [
-      { value: "7", label: "Sistemas en producción, propios y en equipo" },
+      { value: "6", label: "Sistemas en producción, propios y en equipo" },
       { value: "9", label: "Proyectos para ver en este sitio" },
       { value: "+3", label: "Años desde mi primer trabajo como desarrollador" },
       { value: "100%", label: "Del dato al deploy" },
