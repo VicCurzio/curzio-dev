@@ -257,7 +257,7 @@ export const es: Copy = {
       {
         name: "Entregar y sostener",
         time: "Continuo",
-        desc: "Deploy en producción, documentación, capacitación y un período de soporte incluido.",
+        desc: "Deploy en producción, documentación, capacitación y 60 días de soporte incluidos.",
       },
     ],
   },

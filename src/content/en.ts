@@ -266,7 +266,7 @@ export const en: Copy = {
       {
         name: "Ship & keep it alive",
         time: "Ongoing",
-        desc: "Production deploy, documentation, training and an included support window.",
+        desc: "Production deploy, documentation, training and 60 days of support included.",
       },
     ],
   },
