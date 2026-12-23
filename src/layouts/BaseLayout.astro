@@ -41,7 +41,7 @@ const jsonLd = {
   name: SITE.name,
   url: canonical.href,
   email: `mailto:${SITE.email}`,
-  jobTitle: SITE.role,
+  jobTitle: copy.meta.role,
   address: { "@type": "PostalAddress", addressCountry: SITE.locationRegion },
   sameAs: [SITE.github, SITE.linkedin].filter(Boolean),
   knowsAbout: copy.stack.groups.flatMap((group) => group.items),

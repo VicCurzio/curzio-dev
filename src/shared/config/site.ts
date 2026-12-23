@@ -10,7 +10,6 @@ export const SITE = {
   domain: "curzio.dev",
   url: "https://curzio.dev",
   name: "Victor R. Curzio",
-  role: "Full stack developer",
   email: "victor.curzio@hotmail.com",
   github: "https://github.com/viccurzio",
   /** Si es null, el enlace no se renderiza en ningun lado. */

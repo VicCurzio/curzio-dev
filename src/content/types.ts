@@ -105,6 +105,8 @@ export interface Copy {
     ogLead: string;
     ogAccent: string;
     ogAlt: string;
+    /** El rol, para los datos estructurados que leen los buscadores. */
+    role: string;
   };
   nav: {
     label: string;
@@ -164,6 +166,8 @@ export interface Copy {
     stats: Stat[];
   };
   contact: {
+    /** Nombre corto de la seccion, al lado de su numero. */
+    label: string;
     title: string;
     sub: string;
     fieldName: string;

@@ -11,6 +11,7 @@ export const en: Copy = {
     ogLead: "Custom systems",
     ogAccent: "for small businesses",
     ogAlt: "Custom systems for small businesses, by Victor R. Curzio",
+    role: "Full stack developer",
   },
   nav: {
     label: "Main",
@@ -295,6 +296,7 @@ export const en: Copy = {
     ],
   },
   contact: {
+    label: "Contact",
     title: "Tell me what you need built.",
     sub: "I reply same day. If the scope is defined, send it over; if it's still an idea, that works too: the first call is for shaping it.",
     fieldName: "Name",

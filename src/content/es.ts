@@ -11,6 +11,7 @@ export const es: Copy = {
     ogLead: "Sistemas a medida",
     ogAccent: "para PyMEs",
     ogAlt: "Sistemas a medida para PyMEs, por Victor R. Curzio",
+    role: "Desarrollador full stack",
   },
   nav: {
     label: "Principal",
@@ -286,6 +287,7 @@ export const es: Copy = {
     ],
   },
   contact: {
+    label: "Contacto",
     title: "Contame qué necesitás construir.",
     sub: "Respondo en el día. Si ya tenés el alcance definido, mandalo; si todavía es una idea, también sirve: la primera charla es para ordenarla.",
     fieldName: "Nombre",
