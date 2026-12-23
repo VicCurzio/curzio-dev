@@ -10,7 +10,6 @@ export const SITE = {
   domain: "curzio.dev",
   url: "https://curzio.dev",
   name: "Victor R. Curzio",
-  role: "Full stack developer",
   email: "victor.curzio@hotmail.com",
   github: "https://github.com/viccurzio",
   /** Si es null, el enlace no se renderiza en ningun lado. */
@@ -26,7 +25,6 @@ export const SITE = {
    * primer envio dispara un mail de activacion que hay que aceptar una vez.
    */
   contactEndpoint: "https://formsubmit.co/ajax/victor.curzio@hotmail.com",
-  ogImage: "/og.png",
   themeColor: "#110e0b",
   locationRegion: "AR",
 } as const;

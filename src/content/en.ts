@@ -7,7 +7,11 @@ export const en: Copy = {
     title: "Custom web systems for growing businesses — Victor R. Curzio",
     description:
       "Custom management systems, dashboards, integrations and automation for small businesses and startups. Fixed price, progress every week. Argentina, working remotely.",
-    ogAlt: "Victor R. Curzio, full stack developer",
+    ogImage: "/og-en.png",
+    ogLead: "Custom systems",
+    ogAccent: "for small businesses",
+    ogAlt: "Custom systems for small businesses, by Victor R. Curzio",
+    role: "Full stack developer",
   },
   nav: {
     label: "Main",
@@ -133,7 +137,7 @@ export const en: Copy = {
           src: "/projects/dial-sport.webp",
           alt: "Dial Sport home page, with the match search",
           width: 960,
-          height: 600,
+          height: 485,
         },
       },
     ],
@@ -167,7 +171,7 @@ export const en: Copy = {
         name: "Sistema Asclepio",
         role: "In a team · Cognitive Link",
         blurb:
-          "Clinic management: patients, appointments and treatments, Google Calendar sync and Mercado Pago payments.",
+          "Clinic management: patients, appointments and treatments, Google Calendar sync and Mercado Pago payments. In production.",
         shot: {
           src: "/projects/sistema-asclepio.webp",
           alt: "Sistema Asclepio home page",
@@ -179,21 +183,10 @@ export const en: Copy = {
         name: "Sistema Inari",
         role: "In a team · Cognitive Link",
         blurb:
-          "Sales platform for multiple shops: stock, orders, deliveries and a public site per shop.",
+          "Sales platform for multiple shops: stock, orders, deliveries and a public site per shop. In production.",
         shot: {
           src: "/projects/sistema-inari.webp",
           alt: "Sistema Inari screen",
-          width: 960,
-          height: 600,
-        },
-      },
-      {
-        name: "Plagas Out",
-        role: "Freelance · In production",
-        blurb: "Site for a pest control service, with a contact form that sends real email.",
-        shot: {
-          src: "/projects/plagas-out.webp",
-          alt: "Plagas Out home page",
           width: 960,
           height: 600,
         },
@@ -210,6 +203,11 @@ export const en: Copy = {
           width: 960,
           height: 600,
         },
+      },
+      {
+        name: "Plagas Out",
+        role: "Freelance · In production",
+        blurb: "Site for a pest control service, with a contact form that sends real email.",
       },
     ],
   },
@@ -269,7 +267,7 @@ export const en: Copy = {
       {
         name: "Ship & keep it alive",
         time: "Ongoing",
-        desc: "Production deploy, documentation, training and an included support window.",
+        desc: "Production deploy, documentation, training and 60 days of support included.",
       },
     ],
   },
@@ -298,6 +296,7 @@ export const en: Copy = {
     ],
   },
   contact: {
+    label: "Contact",
     title: "Tell me what you need built.",
     sub: "I reply same day. If the scope is defined, send it over; if it's still an idea, that works too: the first call is for shaping it.",
     fieldName: "Name",

@@ -15,10 +15,13 @@ internos quedan en los commits. Una version se cierra con
 - Casos con captura real: Dovvy., Cicare y Dial Sport, y seis trabajos mas.
 - Contacto por WhatsApp, ademas del formulario, que envia sin depender del
   programa de correo de quien escribe.
-- Imagen para compartir y favicon.
+- Imagen para compartir, una por idioma, que dice que se ofrece. Y favicon.
 
 ### Arreglado
 
+- El formulario confirma solo si el servicio acepto el mensaje. Si falla, o si
+  nadie contesta en 15 segundos, conserva lo escrito y ofrece el correo y
+  WhatsApp con un clic. Tambien se manda si el JavaScript no carga.
 - El formulario avisa que campo falta y que paso con el envio, tambien a
   quien navega con teclado o con lector de pantalla.
 - En el telefono, el menu ya no queda fijo arriba: deja la pantalla entera

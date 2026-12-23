@@ -21,7 +21,12 @@ const TONE: Record<ProjectStatus, "live" | "shipped" | "building"> = {
 
 <section id="trabajo" class="section" aria-labelledby="work-title">
   <div class="page stack">
-    <SectionHeader index="03 / work" id="work-title" title={work.title} sub={work.sub} />
+    <SectionHeader
+      index={`03 / ${copy.nav.work}`}
+      id="work-title"
+      title={work.title}
+      sub={work.sub}
+    />
 
     <ol class="list">
       {

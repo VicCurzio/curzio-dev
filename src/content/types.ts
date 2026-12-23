@@ -99,7 +99,14 @@ export interface Copy {
   meta: {
     title: string;
     description: string;
+    /** Imagen para compartir de este idioma: la dibuja `npm run og`. */
+    ogImage: string;
+    /** Las dos lineas que lleva escritas esa imagen. */
+    ogLead: string;
+    ogAccent: string;
     ogAlt: string;
+    /** El rol, para los datos estructurados que leen los buscadores. */
+    role: string;
   };
   nav: {
     label: string;
@@ -159,6 +166,8 @@ export interface Copy {
     stats: Stat[];
   };
   contact: {
+    /** Nombre corto de la seccion, al lado de su numero. */
+    label: string;
     title: string;
     sub: string;
     fieldName: string;

@@ -7,7 +7,11 @@ export const es: Copy = {
     title: "Sistemas web a medida para PyMEs — Victor R. Curzio",
     description:
       "Sistemas de gestión, paneles, integraciones y automatizaciones a medida para PyMEs y startups. Precio cerrado y avances cada semana. Argentina, trabajo remoto.",
-    ogAlt: "Victor R. Curzio, desarrollador full stack",
+    ogImage: "/og.png",
+    ogLead: "Sistemas a medida",
+    ogAccent: "para PyMEs",
+    ogAlt: "Sistemas a medida para PyMEs, por Victor R. Curzio",
+    role: "Desarrollador full stack",
   },
   nav: {
     label: "Principal",
@@ -123,7 +127,7 @@ export const es: Copy = {
           src: "/projects/dial-sport.webp",
           alt: "Portada de Dial Sport, con el buscador de partidos",
           width: 960,
-          height: 600,
+          height: 485,
         },
       },
     ],
@@ -157,7 +161,7 @@ export const es: Copy = {
         name: "Sistema Asclepio",
         role: "En equipo · Cognitive Link",
         blurb:
-          "Gestión clínica: pacientes, turnos y tratamientos, sincronización con Google Calendar y cobros por Mercado Pago.",
+          "Gestión clínica: pacientes, turnos y tratamientos, sincronización con Google Calendar y cobros por Mercado Pago. En producción.",
         shot: {
           src: "/projects/sistema-asclepio.webp",
           alt: "Portada del Sistema Asclepio",
@@ -169,22 +173,10 @@ export const es: Copy = {
         name: "Sistema Inari",
         role: "En equipo · Cognitive Link",
         blurb:
-          "Plataforma de venta para varios comercios: stock, pedidos, entregas y un sitio público por comercio.",
+          "Plataforma de venta para varios comercios: stock, pedidos, entregas y un sitio público por comercio. En producción.",
         shot: {
           src: "/projects/sistema-inari.webp",
           alt: "Pantalla del Sistema Inari",
-          width: 960,
-          height: 600,
-        },
-      },
-      {
-        name: "Plagas Out",
-        role: "Freelance · En producción",
-        blurb:
-          "Sitio de un servicio de control de plagas, con formulario de contacto que envía mails reales.",
-        shot: {
-          src: "/projects/plagas-out.webp",
-          alt: "Portada del sitio de Plagas Out",
           width: 960,
           height: 600,
         },
@@ -201,6 +193,12 @@ export const es: Copy = {
           width: 960,
           height: 600,
         },
+      },
+      {
+        name: "Plagas Out",
+        role: "Freelance · En producción",
+        blurb:
+          "Sitio de un servicio de control de plagas, con formulario de contacto que envía mails reales.",
       },
     ],
   },
@@ -260,7 +258,7 @@ export const es: Copy = {
       {
         name: "Entregar y sostener",
         time: "Continuo",
-        desc: "Deploy en producción, documentación, capacitación y un período de soporte incluido.",
+        desc: "Deploy en producción, documentación, capacitación y 60 días de soporte incluidos.",
       },
     ],
   },
@@ -289,6 +287,7 @@ export const es: Copy = {
     ],
   },
   contact: {
+    label: "Contacto",
     title: "Contame qué necesitás construir.",
     sub: "Respondo en el día. Si ya tenés el alcance definido, mandalo; si todavía es una idea, también sirve: la primera charla es para ordenarla.",
     fieldName: "Nombre",
@@ -298,7 +297,7 @@ export const es: Copy = {
     submit: "Enviar mensaje",
     sending: "Enviando…",
     sent: "Listo. Te respondo en el día.",
-    failed: "No se pudo enviar. Escribime directo por email:",
+    failed: "No se pudo enviar. Escribime directo:",
     allRequired: "Los tres campos son obligatorios.",
     errorRequired: "Completá este campo.",
     errorEmail: "Revisá el email: le falta algo.",

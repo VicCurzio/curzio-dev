@@ -28,7 +28,7 @@ npm run preview
 npm run typecheck  # astro check
 npm run lint       # eslint, stylelint y las tres pruebas de rechazo
 npm run build
-npm run test:a11y  # axe en un navegador, sobre dist/ (pide el build antes)
+npm run test:a11y  # axe y el formulario en un navegador, sobre dist/ (pide el build antes)
 ```
 
 Que mira cada control:
@@ -100,9 +100,13 @@ en cada push a `main` y en cada pull request.
 
 ## Pendiente
 
+- `overrides` en `package.json` fuerza versiones corregidas de paquetes que
+  Astro y `postcss-html` todavia piden viejas. Cuando `npm audit` siga en cero
+  sin ese bloque, se saca.
 - Comprar el dominio `curzio.dev` y crear el proyecto en Cloudflare Pages.
 - Despues del primer deploy, pedir con `curl -I` un archivo que no exista bajo
   `/_astro/`: tiene que contestar 404 y no traer la cache larga.
 - El formulario manda por FormSubmit al correo de `contactEndpoint`
   (`src/shared/config/site.ts`). El primer mensaje que se envie desde el
-  sitio publicado dispara un mail de activacion: hay que aceptarlo una vez.
+  sitio publicado dispara un mail de activacion: hay que aceptarlo una vez y
+  mandar otro mensaje para ver que llega.
