@@ -160,7 +160,7 @@ export const es: Copy = {
         name: "Sistema Asclepio",
         role: "En equipo · Cognitive Link",
         blurb:
-          "Gestión clínica: pacientes, turnos y tratamientos, sincronización con Google Calendar y cobros por Mercado Pago.",
+          "Gestión clínica: pacientes, turnos y tratamientos, sincronización con Google Calendar y cobros por Mercado Pago. En producción.",
         shot: {
           src: "/projects/sistema-asclepio.webp",
           alt: "Portada del Sistema Asclepio",
@@ -172,22 +172,10 @@ export const es: Copy = {
         name: "Sistema Inari",
         role: "En equipo · Cognitive Link",
         blurb:
-          "Plataforma de venta para varios comercios: stock, pedidos, entregas y un sitio público por comercio.",
+          "Plataforma de venta para varios comercios: stock, pedidos, entregas y un sitio público por comercio. En producción.",
         shot: {
           src: "/projects/sistema-inari.webp",
           alt: "Pantalla del Sistema Inari",
-          width: 960,
-          height: 600,
-        },
-      },
-      {
-        name: "Plagas Out",
-        role: "Freelance · En producción",
-        blurb:
-          "Sitio de un servicio de control de plagas, con formulario de contacto que envía mails reales.",
-        shot: {
-          src: "/projects/plagas-out.webp",
-          alt: "Portada del sitio de Plagas Out",
           width: 960,
           height: 600,
         },
@@ -204,6 +192,12 @@ export const es: Copy = {
           width: 960,
           height: 600,
         },
+      },
+      {
+        name: "Plagas Out",
+        role: "Freelance · En producción",
+        blurb:
+          "Sitio de un servicio de control de plagas, con formulario de contacto que envía mails reales.",
       },
     ],
   },
