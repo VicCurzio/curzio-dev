@@ -75,7 +75,7 @@ export const en: Copy = {
   },
   work: {
     title: "Shipped and running",
-    sub: "Real systems, with real users and real money inside. These three are the most recent.",
+    sub: "One product live, one finished and one being built. Each one says where it stands.",
     statusLabel: {
       live: "In production",
       shipped: "Delivered",
