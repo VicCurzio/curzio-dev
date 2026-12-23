@@ -154,7 +154,7 @@ export const en: Copy = {
         name: "Desarrollos Del Sud",
         role: "In a team · Grupo DELSUD",
         blurb:
-          "Land sales in instalments: CRM, collections management and institutional site. Today 15 people run it, over more than 200 contracts.",
+          "Land sales in instalments: CRM, collections management and institutional site. In production since August 2026.",
         shot: {
           src: "/projects/desarrollos-del-sud.webp",
           alt: "Sign-in screen of the Desarrollos Del Sud system",
@@ -291,8 +291,8 @@ export const en: Copy = {
     ],
     stats: [
       { value: "7", label: "Systems in production, own and team-built" },
-      { value: "200+", label: "Contracts in the Del Sud system" },
-      { value: "15", label: "People run it every day" },
+      { value: "9", label: "Projects to see on this site" },
+      { value: "3+", label: "Years since my first developer job" },
       { value: "100%", label: "Data model to deploy" },
     ],
   },

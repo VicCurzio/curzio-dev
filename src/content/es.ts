@@ -144,7 +144,7 @@ export const es: Copy = {
         name: "Desarrollos Del Sud",
         role: "En equipo · Grupo DELSUD",
         blurb:
-          "Venta de lotes en cuotas: CRM, gestión de cobranza y web institucional. Hoy lo operan 15 personas sobre más de 200 contratos.",
+          "Venta de lotes en cuotas: CRM, gestión de cobranza y web institucional. En producción desde agosto de 2026.",
         shot: {
           src: "/projects/desarrollos-del-sud.webp",
           alt: "Pantalla de ingreso del sistema de Desarrollos Del Sud",
@@ -282,8 +282,8 @@ export const es: Copy = {
     ],
     stats: [
       { value: "7", label: "Sistemas en producción, propios y en equipo" },
-      { value: "+200", label: "Contratos en el sistema de Del Sud" },
-      { value: "15", label: "Personas lo operan todos los días" },
+      { value: "9", label: "Proyectos para ver en este sitio" },
+      { value: "+3", label: "Años desde mi primer trabajo como desarrollador" },
       { value: "100%", label: "Del dato al deploy" },
     ],
   },
