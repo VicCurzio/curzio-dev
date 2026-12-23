@@ -3,6 +3,9 @@ import tseslint from "typescript-eslint";
 import astro from "eslint-plugin-astro";
 import boundaries from "eslint-plugin-boundaries";
 
+/** Selector de una capa, o de varias, por su nombre. */
+const layer = (type) => ({ element: { type } });
+
 export default [
   {
     ignores: ["dist/**", ".astro/**", "node_modules/**", "test-results/**", "playwright-report/**"],
@@ -22,12 +25,12 @@ export default [
       "boundaries/include": ["src/**/*.ts", "src/**/*.astro"],
       // Gana el PRIMER patron que matchea: lo mas especifico va arriba.
       "boundaries/elements": [
-        { type: "pages", mode: "full", pattern: "src/pages/**/*" },
-        { type: "layouts", mode: "full", pattern: "src/layouts/**/*" },
-        { type: "screens", mode: "full", pattern: "src/screens/**/*" },
-        { type: "sections", mode: "full", pattern: "src/sections/**/*" },
-        { type: "shared", mode: "full", pattern: "src/shared/**/*" },
-        { type: "content", mode: "full", pattern: "src/content/**/*" },
+        { type: "pages", partialMatch: false, pattern: "src/pages" },
+        { type: "layouts", partialMatch: false, pattern: "src/layouts" },
+        { type: "screens", partialMatch: false, pattern: "src/screens" },
+        { type: "sections", partialMatch: false, pattern: "src/sections" },
+        { type: "shared", partialMatch: false, pattern: "src/shared" },
+        { type: "content", partialMatch: false, pattern: "src/content" },
       ],
       // Sin resolver, un import que el plugin no entiende desaparece de la
       // verificacion SIN AVISAR y la regla queda en cero. Verificado a los
@@ -37,22 +40,28 @@ export default [
       },
     },
     rules: {
-      "boundaries/element-types": [
+      "boundaries/dependencies": [
         "error",
         {
           default: "disallow",
-          message: "${file.type} no puede importar de ${dependency.type}",
-          rules: [
-            { from: "pages", allow: ["pages", "screens"] },
+          // Tambien entre dos archivos de la misma capa: sin esto, para el
+          // plugin son un solo elemento y una seccion podria importar a otra.
+          checkInternals: true,
+          message: "{{from.element.type}} no puede importar de {{to.element.type}}",
+          policies: [
+            { from: layer("pages"), allow: { to: layer(["pages", "screens"]) } },
             // La screen es la unica que compone secciones. El archivo de ruta no.
-            { from: "screens", allow: ["layouts", "sections", "shared", "content"] },
-            { from: "layouts", allow: ["layouts", "shared", "content"] },
+            {
+              from: layer("screens"),
+              allow: { to: layer(["layouts", "sections", "shared", "content"]) },
+            },
+            { from: layer("layouts"), allow: { to: layer(["layouts", "shared", "content"]) } },
             // Dos secciones no se importan entre si: quien orquesta es la pagina.
-            { from: "sections", allow: ["shared", "content"] },
+            { from: layer("sections"), allow: { to: layer(["shared", "content"]) } },
             // shared no sabe de este proyecto: se copia entero a otro repo.
-            { from: "shared", allow: ["shared"] },
+            { from: layer("shared"), allow: { to: layer(["shared"]) } },
             // content es una hoja: datos y textos, sin dependencias.
-            { from: "content", allow: ["content"] },
+            { from: layer("content"), allow: { to: layer(["content"]) } },
           ],
         },
       ],

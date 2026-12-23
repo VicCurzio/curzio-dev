@@ -25,7 +25,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run preview -- --port ${PORT}`,
+    // `--ignore-lock`: siempre en primer plano y sin chocar con otro preview.
+    command: `npm run preview -- --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
   },
