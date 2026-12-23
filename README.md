@@ -100,6 +100,9 @@ en cada push a `main` y en cada pull request.
 
 ## Pendiente
 
+- `overrides` en `package.json` fuerza versiones corregidas de paquetes que
+  Astro y `postcss-html` todavia piden viejas. Cuando `npm audit` siga en cero
+  sin ese bloque, se saca.
 - Comprar el dominio `curzio.dev` y crear el proyecto en Cloudflare Pages.
 - Despues del primer deploy, pedir con `curl -I` un archivo que no exista bajo
   `/_astro/`: tiene que contestar 404 y no traer la cache larga.
