@@ -7,7 +7,10 @@ export const en: Copy = {
     title: "Custom web systems for growing businesses — Victor R. Curzio",
     description:
       "Custom management systems, dashboards, integrations and automation for small businesses and startups. Fixed price, progress every week. Argentina, working remotely.",
-    ogAlt: "Victor R. Curzio, full stack developer",
+    ogImage: "/og-en.png",
+    ogLead: "Custom systems",
+    ogAccent: "for small businesses",
+    ogAlt: "Custom systems for small businesses, by Victor R. Curzio",
   },
   nav: {
     label: "Main",
@@ -133,7 +136,7 @@ export const en: Copy = {
           src: "/projects/dial-sport.webp",
           alt: "Dial Sport home page, with the match search",
           width: 960,
-          height: 600,
+          height: 485,
         },
       },
     ],

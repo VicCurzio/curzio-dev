@@ -99,6 +99,11 @@ export interface Copy {
   meta: {
     title: string;
     description: string;
+    /** Imagen para compartir de este idioma: la dibuja `npm run og`. */
+    ogImage: string;
+    /** Las dos lineas que lleva escritas esa imagen. */
+    ogLead: string;
+    ogAccent: string;
     ogAlt: string;
   };
   nav: {

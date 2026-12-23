@@ -28,7 +28,7 @@ npm run preview
 npm run typecheck  # astro check
 npm run lint       # eslint, stylelint y las tres pruebas de rechazo
 npm run build
-npm run test:a11y  # axe en un navegador, sobre dist/ (pide el build antes)
+npm run test:a11y  # axe y el formulario en un navegador, sobre dist/ (pide el build antes)
 ```
 
 Que mira cada control:
@@ -105,4 +105,5 @@ en cada push a `main` y en cada pull request.
   `/_astro/`: tiene que contestar 404 y no traer la cache larga.
 - El formulario manda por FormSubmit al correo de `contactEndpoint`
   (`src/shared/config/site.ts`). El primer mensaje que se envie desde el
-  sitio publicado dispara un mail de activacion: hay que aceptarlo una vez.
+  sitio publicado dispara un mail de activacion: hay que aceptarlo una vez y
+  mandar otro mensaje para ver que llega.

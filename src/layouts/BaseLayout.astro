@@ -24,7 +24,7 @@ const locale = copy.locale as Locale;
 const pageTitle = title ? `${title} — ${SITE.name}` : copy.meta.title;
 
 const canonical = new URL(LOCALE_PREFIX[locale], Astro.site ?? SITE.url);
-const ogImage = new URL(SITE.ogImage, Astro.site ?? SITE.url);
+const ogImage = new URL(copy.meta.ogImage, Astro.site ?? SITE.url);
 
 const alternates = LOCALES.map((code) => ({
   code,

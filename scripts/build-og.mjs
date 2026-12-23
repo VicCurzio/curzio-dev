@@ -1,13 +1,13 @@
 /**
- * Genera `public/og.png`, la imagen que se ve al compartir el sitio.
+ * Genera la imagen que se ve al compartir el sitio, una por idioma.
  *
  * No duplica nada: los colores salen de `src/styles/tokens.css`, los textos
- * de `src/shared/config/site.ts` y las fuentes de los paquetes `@fontsource`,
- * las mismas del sitio. Si falta algo, corta con el nombre de lo que falta en
+ * de `src/content/` y `src/shared/config/site.ts`, y las fuentes de los
+ * paquetes `@fontsource`, las mismas del sitio. Si falta algo, corta con el nombre de lo que falta en
  * vez de dibujar una imagen a medias.
  *
- * La imagen es una sola para los dos idiomas, asi que solo lleva textos que
- * no se traducen: el nombre, el rol y el dominio.
+ * Cada idioma dice en `meta` que archivo es el suyo (`ogImage`) y que lleva
+ * escrito (`ogLead` y `ogAccent`): lo que se ofrece, no el rol.
  *
  * Por que el script se corre a si mismo. El motor que dibuja el SVG no lee
  * `woff`, asi que las fuentes se pasan a TrueType en una carpeta temporal y
@@ -129,7 +129,8 @@ if (!process.env[READY]) {
 const { default: sharp } = await import("sharp");
 
 const tokens = readFileSync(fromRoot("src/styles/tokens.css"), "utf8");
-const site = readFileSync(fromRoot("src/shared/config/site.ts"), "utf8");
+const SITE_FILE = "src/shared/config/site.ts";
+const CONTENT_FILES = ["src/content/es.ts", "src/content/en.ts"];
 
 /** oklch a hex sRGB: librsvg no entiende `oklch()`. */
 const toHex = (lightness, chroma, hue) => {
@@ -161,15 +162,15 @@ const token = (name) => {
   return toHex(Number(match[1]), Number(match[2]), Number(match[3]));
 };
 
-const fact = (key) => {
-  const match = site.match(new RegExp(`\\b${key}:\\s*"([^"]+)"`));
-  if (!match) throw new Error(`Falta ${key} en src/shared/config/site.ts`);
+const fact = (key, file = SITE_FILE) => {
+  const match = readFileSync(fromRoot(file), "utf8").match(new RegExp(`\\b${key}:\\s*"([^"]+)"`));
+  if (!match) throw new Error(`Falta ${key} en ${file}`);
   return match[1].replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 };
 
 /**
  * El dibujo es la idea del sitio en una imagen: una planilla oscura, la barra
- * de formulas con el dominio, el nombre como celda seleccionada y, al costado,
+ * de formulas con el nombre, la oferta como celda seleccionada y, al costado,
  * el archivo de Excel desordenado del que el sitio habla.
  */
 const CELL_W = 96;
@@ -248,8 +249,8 @@ const sheet = (x, y) => {
   </g>`;
 };
 
-/** El SVG entero. La familia del nombre es parametro para la prueba de abajo. */
-const draw = (nameFont) => {
+/** El SVG entero. La familia del titular es parametro para la prueba de abajo. */
+const draw = (file, titleFont) => {
   const box = { x: MARGIN, y: 210, width: 716, height: 252 };
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
   <rect width="${WIDTH}" height="${HEIGHT}" fill="${token("bg")}" />
@@ -261,13 +262,13 @@ const draw = (nameFont) => {
   <rect x="${MARGIN + 160}" y="72" width="1" height="64" fill="${token("border")}" />
   <text x="${MARGIN + 42}" y="113" text-anchor="middle" fill="${token("text-muted")}" font-family="IBM Plex Mono" font-size="22">A1</text>
   <text x="${MARGIN + 122}" y="115" text-anchor="middle" fill="${token("accent")}" font-family="Instrument Serif" font-style="italic" font-size="32">fx</text>
-  <text x="${MARGIN + 188}" y="113" fill="${token("text")}" font-family="IBM Plex Mono" font-size="24">=${fact("domain")}</text>
+  <text x="${MARGIN + 188}" y="113" fill="${token("text")}" font-family="IBM Plex Mono" font-size="24">="${fact("name")}"</text>
 
   <rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="${token("accent")}" opacity="0.1" />
   <rect x="${box.x}" y="${box.y}" width="${box.width}" height="${box.height}" fill="none" stroke="${token("accent")}" stroke-width="5" />
   <rect x="${box.x + box.width - 13}" y="${box.y + box.height - 13}" width="26" height="26" fill="${token("accent")}" stroke="${token("bg")}" stroke-width="5" />
-  <text x="${box.x + 36}" y="${box.y + 116}" fill="${token("text")}" font-family="${nameFont}" font-weight="600" font-size="84" letter-spacing="-3">${fact("name")}</text>
-  <text x="${box.x + 36}" y="${box.y + 204}" fill="${token("accent")}" font-family="Instrument Serif" font-style="italic" font-size="76">${fact("role")}</text>
+  <text x="${box.x + 36}" y="${box.y + 116}" fill="${token("text")}" font-family="${titleFont}" font-weight="600" font-size="78" letter-spacing="-3">${fact("ogLead", file)}</text>
+  <text x="${box.x + 36}" y="${box.y + 204}" fill="${token("accent")}" font-family="Instrument Serif" font-style="italic" font-size="76">${fact("ogAccent", file)}</text>
 
   ${sheet(892, 228)}
 
@@ -278,25 +279,29 @@ const draw = (nameFont) => {
 </svg>`;
 };
 
-const render = (nameFont) =>
-  sharp(Buffer.from(draw(nameFont)))
+const render = (file, titleFont) =>
+  sharp(Buffer.from(draw(file, titleFont)))
     .png()
     .toBuffer();
 
-// Si el motor no encuentra una fuente no avisa: dibuja con otra. Cuando no
-// encuentra ninguna de las del sitio, dos familias distintas le dan la misma
-// imagen. Se le piden dos y tienen que salir distintas.
-const image = await render("IBM Plex Sans");
-const other = await render("IBM Plex Mono");
-if (image.equals(other)) {
-  throw new Error("El motor no encontro las fuentes del sitio: la imagen saldria con otra.");
+for (const file of CONTENT_FILES) {
+  // Si el motor no encuentra una fuente no avisa: dibuja con otra. Cuando no
+  // encuentra ninguna de las del sitio, dos familias distintas le dan la misma
+  // imagen. Se le piden dos y tienen que salir distintas.
+  const image = await render(file, "IBM Plex Sans");
+  const other = await render(file, "IBM Plex Mono");
+  if (image.equals(other)) {
+    throw new Error("El motor no encontro las fuentes del sitio: la imagen saldria con otra.");
+  }
+
+  const name = fact("ogImage", file);
+  const info = await sharp(image).toFile(fromRoot(`public${name}`));
+
+  if (info.width !== WIDTH || info.height !== HEIGHT) {
+    throw new Error(
+      `${name} salio de ${info.width}x${info.height}, se esperaba ${WIDTH}x${HEIGHT}`,
+    );
+  }
+
+  console.log(`${name}: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);
 }
-
-const output = fromRoot("public/og.png");
-const info = await sharp(image).toFile(output);
-
-if (info.width !== WIDTH || info.height !== HEIGHT) {
-  throw new Error(`og.png salio de ${info.width}x${info.height}, se esperaba ${WIDTH}x${HEIGHT}`);
-}
-
-console.log(`og.png: ${info.width}x${info.height}, ${Math.round(info.size / 1024)} KB`);
