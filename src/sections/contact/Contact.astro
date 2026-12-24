@@ -260,7 +260,8 @@ const whatsappHref =
       button?.setAttribute("aria-disabled", "true");
       button?.setAttribute("aria-busy", "true");
       if (button) button.textContent = form.dataset.textSending ?? "";
-      say("", "");
+      // Vaciar la region viva no anuncia nada: se escribe que se esta enviando.
+      say(form.dataset.textSending ?? "", "");
 
       const abort = new AbortController();
       const timer = window.setTimeout(() => abort.abort(), TIMEOUT_MS);
@@ -389,6 +390,12 @@ const whatsappHref =
     color: var(--text);
     font-size: var(--text-sm);
     transition: border-color var(--dur-fast) var(--ease-out);
+  }
+
+  /* El gris por defecto del navegador no llega al contraste minimo aca. */
+  .input::placeholder {
+    color: var(--text-dim);
+    opacity: 1;
   }
 
   .input:hover {

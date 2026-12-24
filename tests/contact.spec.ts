@@ -73,6 +73,12 @@ test("sin conexion es un fallo", async ({ page }) => {
   await expectFailure(page);
 });
 
+test("mientras envia, la region viva lo dice", async ({ page }) => {
+  await submit(page, () => undefined);
+  await expect(page.locator("[data-submit]")).toHaveAttribute("aria-busy", "true");
+  await expect(page.locator("[data-status]")).toHaveText("Enviando…");
+});
+
 test("si nadie contesta, corta a los 15 segundos", async ({ page }) => {
   await page.clock.install();
   await submit(page, () => undefined);

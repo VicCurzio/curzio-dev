@@ -95,8 +95,9 @@ Tres archivos existen por el hosting:
   no existe con la portada y un 200.
 - `src/pages/robots.txt.ts`: arma el `robots.txt` con la URL del sitemap.
 
-`.github/workflows/ci.yml` no publica: verifica. Corre lint, typecheck y build
-en cada push a `main` y en cada pull request.
+`.github/workflows/ci.yml` no publica: verifica. Corre lint, typecheck, build y
+las pruebas de `tests/` (`npm run test:a11y`) en cada push a `main` y en cada
+pull request.
 
 ## Pendiente
 
