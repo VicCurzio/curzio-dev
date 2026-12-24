@@ -84,13 +84,18 @@ const links = [
     // Si la pagina abrio en un ancla, el navegador salto con el alto que el
     // header tenia en ese momento. Cuando carga la fuente el header puede
     // ganar una fila, y el navegador no vuelve a acomodar: se acomoda aca.
-    // Solo mientras la persona no haya movido la pagina por su cuenta.
+    // Solo mientras la persona no haya movido la pagina por su cuenta, y solo
+    // al abrir: despues, un cambio de alto le moveria el scroll a quien lee con
+    // un lector de pantalla, que no genera teclas ni toques. `focusin` tambien
+    // cuenta como movimiento.
+    const REALIGN_WINDOW_MS = 4000;
     let moved = false;
-    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"]) {
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown", "focusin"]) {
       window.addEventListener(type, () => (moved = true), { once: true, passive: true });
     }
     const realign = () => {
-      if (moved || window.location.hash.length < 2) return;
+      if (moved || performance.now() > REALIGN_WINDOW_MS) return;
+      if (window.location.hash.length < 2) return;
       let id = window.location.hash.slice(1);
       try {
         id = decodeURIComponent(id);

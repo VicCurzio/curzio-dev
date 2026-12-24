@@ -21,11 +21,17 @@ test.use({ reducedMotion: "reduce" });
 
 const ROUTES = ["/", "/en/", "/404.html"];
 
-for (const route of ROUTES) {
-  test(`sin violaciones en ${route}`, async ({ page }) => {
-    await page.goto(route);
-    expect(await scan(page)).toEqual([]);
-  });
+// En telefono el layout es otro: a un solo ancho, axe nunca lo ve.
+const SCAN_WIDTHS = [320, 390, 1280];
+
+for (const width of SCAN_WIDTHS) {
+  for (const route of ROUTES) {
+    test(`sin violaciones en ${route} a ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(route);
+      expect(await scan(page)).toEqual([]);
+    });
+  }
 }
 
 test("sin violaciones con los errores del formulario a la vista", async ({ page }) => {
@@ -113,6 +119,27 @@ for (const { width, position } of HEADER_POSITION) {
  * a acomodar, el destino queda debajo del header. Se demora la fuente a
  * proposito para que la carrera pase siempre y no solo a veces.
  */
+/**
+ * Pasados los primeros segundos, un cambio de alto ya no mueve la pagina: quien
+ * la lee con un lector de pantalla no genera teclas ni toques, y el scroll se le
+ * iria solo.
+ */
+test("un cambio de alto tardio no mueve la pagina", async ({ page }) => {
+  await page.goto("/#servicios");
+  await page.waitForFunction(() => performance.now() > 4200);
+  const before = await page.evaluate(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.querySelector("main")!.append(document.createElement("div"));
+    (document.querySelector("main")!.lastElementChild as HTMLElement).style.height = "300px";
+    return window.scrollY;
+  });
+  // Dos cuadros: el ResizeObserver avisa despues del siguiente layout.
+  await page.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+  );
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});
+
 test("abrir con un ancla no deja el destino tapado si la fuente llega tarde", async ({ page }) => {
   await page.setViewportSize({ width: 768, height: 800 });
   await page.route("**/*.woff2", async (route) => {

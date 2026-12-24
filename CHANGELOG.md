@@ -24,6 +24,10 @@ internos quedan en los commits. Una version se cierra con
   WhatsApp con un clic. Tambien se manda si el JavaScript no carga.
 - El formulario avisa que campo falta y que paso con el envio, tambien a
   quien navega con teclado o con lector de pantalla.
+- Un lector de pantalla avisa que el mensaje se esta enviando.
+- El texto de ejemplo del formulario se lee mejor.
+- Pasados los primeros segundos, la pagina ya no se acomoda sola mientras
+  alguien la lee con un lector de pantalla.
 - En el telefono, el menu ya no queda fijo arriba: deja la pantalla entera
   para el contenido. En pantallas mas anchas sigue fijo y no tapa la seccion a
   la que se salta.
